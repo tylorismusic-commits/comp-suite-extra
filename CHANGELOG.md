@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.0 — 2026-12-25
+
+### Changed
+
+- **Nine models only.** Comp Suite Extra now carries just its own nine EXTRA
+  models (670, 160, Twin 78, 2254, STA, 436, 864, Mini, DS1); the ten Comp
+  Suite classics stay in Comp Suite. The model/parameter tables, faceplates,
+  presets, TTL metadata and tests were trimmed to match. Presets are now the
+  27 EXTRA presets, with model numbers 0-8.
+- **Per-model MCP/TCP embedded UI.** The REAPER embedded strip now gives each
+  EXTRA model its own controls, faceplate colours and output section (2254
+  shows make-up and the limiter toggle rather than an output fader) instead
+  of falling back to one shared layout.
+- **Per-model editor knobs.** All nine faceplates use a skin-driven knob
+  renderer (cap, skirt, knurl, indicator colours from the model's skin) and a
+  simplified toggle/pill renderer.
+
+### Added
+
+- **Track identity refresh** (from Comp Suite): the CLAP now refreshes its
+  host track name/key on the main thread periodically and republishes it over
+  the Suite peer bus, so Suite Control tracks moves and renames.
+- The insert short name is now `XCOMP` so Suite Control can tell the two
+  compressor inserts apart.
+
 ## 0.1.0 — 2026-12-25
 
 First release: Comp Suite EXTRA, a companion plug-in to Comp Suite.

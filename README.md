@@ -1,31 +1,28 @@
 # Comp Suite Extra
 
-**Version 0.1.0** · GPL-3.0-or-later
+**Version 0.2.0** · GPL-3.0-or-later
 
-Comp Suite Extra is the companion plug-in to Comp Suite: the same engine, the
-same ten models, and nine more compressor/limiter models that are rarely
-modelled anywhere. It builds as its own CLAP and LV2 plug-in
-(`CompSuiteExtra.clap`, `comp-suite-extra.lv2`) and installs alongside Comp
-Suite, so both can be used in the same session.
+Comp Suite Extra is the companion plug-in to Comp Suite: the same engine,
+and nine compressor/limiter models that are rarely modelled anywhere. It
+builds as its own CLAP and LV2 plug-in (`CompSuiteExtra.clap`,
+`comp-suite-extra.lv2`) and installs alongside Comp Suite, so both can be
+used in the same session. The ten Comp Suite classics stay in Comp Suite
+itself; this plug-in carries only the nine EXTRA models.
 
 The nine EXTRA models are **circuit-informed originals**, not clones or
-measured emulations. They are built from published descriptions of the
-hardware's topology — gain cell, detector, side-chain, transformers and time
-constants — and then tuned by measurement and ear against programme material.
-Where real hardware or reference plug-ins were not available, the models are
-tuned as close as the circuit description gets them and frozen there.
+measured emulations of any hardware. They are built from published
+descriptions of the hardware's topology — gain cell, detector, side-chain,
+transformers and time constants — and then tuned by measurement and ear
+against programme material and, where available, reference plug-ins.
 
 ## Tabs
-
-The top row holds the ten Comp Suite models (Clean, Easy, 76Blue, 76Black,
-2A, 3A, Xpress, VCA, Molot, Red). The bottom row holds the EXTRA models:
 
 | Tab | Hardware family (docs only) | Controls | Character |
 |---|---|---|---|
 | **670** | Fairchild 670 stereo vari-mu | Input, Threshold, Time Const (6 positions), Link, Output | Slow stereo vari-mu glue; fastest position is crisp, slowest smooths a phrase |
 | **160** | dbx 160 feed-forward RMS VCA | Threshold, Compression, Over Easy, Output | Hard-knee RMS leveling to soft-knee OverEasy |
 | **Twin 78** | Urei 1178 two-channel FET | Input, Ratio, Attack, Release, Link, Output | Cleaner, wider-band FET; dual mono to linked |
-| **2254** | Neve 2254 diode-bridge | Threshold, Ratio, Attack, Release, Make-up, SC HPF, Limiter, Output page | Class-A iron and diode bridge, with a switchable fast limiter section |
+| **2254** | Neve 2254 diode-bridge | Threshold, Ratio, Attack, Release, Make-up, SC HPF, Limiter | Class-A iron and diode bridge, with a switchable fast limiter section |
 | **STA** | Gates STA-Level vari-mu | Input, Recovery, Output | Slow, program-dependent vari-mu leveler with a two-stage recovery tail |
 | **436** | Altec 436 vari-mu | Input, Recovery, Compress/Limit, Output | Push-pull vari-mu; thick core colour when driven |
 | **864** | Federal AM864U broadcast limiter | Input, Bias, Output | Fast broadcast limiting; Bias moves threshold and grit together |
@@ -109,8 +106,8 @@ search directories are `/usr/local/lib/clap` and
 
 ## Layout
 
-- `src/dsp/` — engine, the original ten models, and `extra_models.hpp` which
-  adapts the nine EXTRA model headers from hearth-dsp.
+- `src/dsp/` — engine and `extra_models.hpp`, which adapts the nine model
+  headers from hearth-dsp.
 - `third_party/hearth-dsp/` — shared DSP; the EXTRA model code lives in
   `include/hdsp/modules/comp/` and its tests in `tests/test_extras.cpp`.
 - `src/ui/panel.cpp` — faceplates, controls and editor.

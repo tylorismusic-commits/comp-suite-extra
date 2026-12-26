@@ -506,16 +506,6 @@ int currentModel(const Plugin* s) {
 // list.  Hidden parameters keep their index and value, so automation and
 // saved states survive a model change.
 bool paramAppliesToModel(uint32_t param, int model) {
-  const int blue = static_cast<int>(Model::Blue76);
-  const int black = static_cast<int>(Model::Black76);
-  const int la2a = static_cast<int>(Model::Opto2A);
-  const int la3a = static_cast<int>(Model::Opto3A);
-  const int xpress = static_cast<int>(Model::Xpress);
-  const int vca = static_cast<int>(Model::Vca);
-  const int clean = static_cast<int>(Model::Clean);
-  const int molot = static_cast<int>(Model::Molot);
-  const int red = static_cast<int>(Model::Red);
-  const int easy = static_cast<int>(Model::Easy);
   const int f670 = static_cast<int>(Model::F670);
   const int d160 = static_cast<int>(Model::D160);
   const int twin78 = static_cast<int>(Model::Twin78);
@@ -527,62 +517,35 @@ bool paramAppliesToModel(uint32_t param, int model) {
   const int ds1 = static_cast<int>(Model::Ds1);
   switch (param) {
     case P_INPUT:
-      return model == blue || model == black || model == xpress ||
-             model == clean || model == molot || model == red ||
-             model == easy || model == f670 || model == twin78 ||
-             model == sta || model == a436 || model == f864 ||
-             model == mini;
+      return model == f670 || model == twin78 || model == sta ||
+             model == a436 || model == f864 || model == mini;
     case P_OUTPUT:
-      // Both optical models read P_OUTPUT; only the 2A shows the switch.
-      return model == blue || model == black || model == la2a ||
-             model == la3a || model == xpress || model == clean ||
-             model == red || model == easy || model == f670 ||
-             model == d160 || model == twin78 || model == sta ||
-             model == a436 || model == f864 || model == mini ||
-             model == ds1;
+      return model != n2254;
     case P_MAKEUP:
-      return model == blue || model == black || model == la2a ||
-             model == la3a || model == vca || model == clean ||
-             model == molot || model == red || model == n2254;
+      return model == n2254;
     case P_RATIO:
-      // Easy's ratio follows its Character switch; the 436 uses the shared
-      // ratio slot as its Compress/Limit switch; the 670 has a fixed ratio.
-      return model != easy && model != f670;
+      return model == d160 || model == twin78 || model == n2254 ||
+             model == a436 || model == ds1;
     case P_ATTACK:
-      return model == blue || model == black || model == xpress ||
-             model == vca || model == clean || model == molot ||
-             model == red || model == twin78 || model == n2254 ||
+      return model == twin78 || model == n2254 || model == ds1;
+    case P_THRESHOLD:
+      return model == f670 || model == d160 || model == n2254 ||
              model == ds1;
     case P_RELEASE:
-      return model != la2a && model != la3a && model != d160 &&
-             model != mini;
+      return model == f670 || model == twin78 || model == n2254 ||
+             model == sta || model == a436 || model == ds1;
     case P_KNEE:
-      return model == clean || model == molot || model == red ||
-             model == d160 || model == f864;
+      return model == d160 || model == f864;
     case P_DISTORTION:
-      return model == xpress || model == clean || model == molot ||
-             model == n2254;
+      return model == n2254;
     case P_SC_HPF:
-      return model == xpress || model == vca || model == clean ||
-             model == molot || model == red || model == easy ||
-             model == n2254;
-    case P_BEEF:
-    case P_AIR:
-    case P_DRUM_TYPE:
-    case P_EASY_MODE:
-    case P_EASY_CHAR:
-    case P_SAT_TYPE:
-      return model == easy;
+      return model == n2254;
     case P_SAT_DRIVE:
-      return model == easy || model == molot || model == mini;
-    case P_ATTACK_MODE:
-    case P_STEREO_MODE:
-      return model == molot;
+      return model == mini;
     case P_VCA_LINK:
-      return model == vca || model == easy || model == f670 ||
-             model == twin78;
+      return model == f670 || model == twin78;
     case P_VCA_AUTO:
-      return model == vca || model == red || model == ds1;
+      return model == ds1;
     default:
       return true;
   }
@@ -737,7 +700,7 @@ const clap_plugin_descriptor_t kDescriptor = {
     "",
     "",
     kVersion,
-    "Nineteen compressor models in one plugin: the ten Comp Suite classics plus nine Comp Suite EXTRA circuit-informed originals.",
+    "Nine Comp Suite EXTRA compressor and limiter models: 670, 160, Twin 78, 2254, STA, 436, 864, Mini and DS1.",
     kFeatures,
 };
 
@@ -1060,15 +1023,24 @@ bool pluginActivate(const clap_plugin_t* p, double sampleRate, uint32_t,
     suite::peer::ParamMeta meta[P_COUNT];
     comp::fillParamMeta(meta, P_COUNT);
     s->peer.publishMeta(meta, P_COUNT);
-    s->peer.setShortName("COMP");
+    s->peer.setShortName("XCOMP");
     s->peer.setHasGr(true);
     s->peer.publishLink(s->linkBus.load(std::memory_order_relaxed),
                         s->linkChannel.load(std::memory_order_relaxed),
                         s->linkSlot.load(std::memory_order_relaxed));
     s->peerRun.store(true, std::memory_order_relaxed);
     s->peerThread = std::thread([s] {
+      int trackTicks = 0;
       while (s->peerRun.load(std::memory_order_relaxed)) {
         if (s->peerRegistered) {
+          // Ask the host for a main-thread callback periodically so a track
+          // move or rename reaches Suite Control even without a UI refresh.
+          if (++trackTicks >= 25) {
+            trackTicks = 0;
+            if (s->host && s->host->request_callback) {
+              s->host->request_callback(s->host);
+            }
+          }
           // Adopt before publishing, so a newer remote value is never
           // overwritten by a stale local one.
           for (uint32_t i = 0; i < P_COUNT; ++i) {
@@ -1178,27 +1150,6 @@ clap_process_status pluginProcess(const clap_plugin_t* p, const clap_process_t* 
     std::memcpy(right, inR, frames * sizeof(float));
   }
 
-  // The 76s have five ratio presets on the shared ladder.  If the ratio
-  // arrives from another model at a value the bank does not have, snap it to
-  // the nearest preset so a button is always lit and host/UI agree.
-  {
-    const int model = static_cast<int>(s->shared.get(P_MODEL) + 0.5);
-    if (model <= 1) {
-      static const int kPresets[5] = {3, 5, 6, 7, 8};
-      const int step = ratioStepFrom(static_cast<float>(s->shared.get(P_RATIO)));
-      int best = kPresets[0];
-      for (int preset : kPresets) {
-        if (std::abs(preset - step) < std::abs(best - step)) {
-          best = preset;
-        }
-      }
-      if (best != step) {
-        // Mark it dirty as well: the host's generic view should be told the
-        // ratio landed on a real button, not left showing the old value.
-        s->shared.set(P_RATIO, static_cast<double>(best));
-      }
-    }
-  }
   s->engine.setControls(controlsFrom(s->shared));
 
   // Optional external side-chain: the second input port, if the host routed
@@ -1260,6 +1211,10 @@ const void* pluginGetExtension(const clap_plugin_t*, const char* id) {
 
 void pluginOnMainThread(const clap_plugin_t* p) {
   Plugin* s = self(p);
+  s->hostTrack = suite::queryHostTrack(s->host);
+  if (s->peerRegistered) {
+    s->peer.setTrackIdentity(s->hostTrack.name, s->hostTrack.key);
+  }
   if (!s->rescanQueued.exchange(false, std::memory_order_relaxed)) {
     return;
   }

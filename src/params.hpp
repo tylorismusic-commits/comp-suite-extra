@@ -37,14 +37,6 @@ enum ParamId : uint32_t {
   P_VCA_AUTO,
   P_KNEE,
   P_SAT_DRIVE,
-  P_ATTACK_MODE,
-  P_STEREO_MODE,
-  P_BEEF,
-  P_AIR,
-  P_DRUM_TYPE,
-  P_EASY_MODE,
-  P_EASY_CHAR,
-  P_SAT_TYPE,
   P_OVERSAMPLE,
   P_MS_MODE,
   P_COUNT
@@ -81,22 +73,11 @@ struct ParamSpec {
 };
 
 inline constexpr const char* kModelLabels[] = {
-    "76Blue", "76Black", "2A",   "3A",   "Xpress", "VCA",  "Clean",
-    "Molot",  "Red",     "Easy", "670",  "160",    "Twin 78", "2254",
-    "STA",    "436",     "864",  "Mini", "DS1"};
-inline constexpr const char* kAttackModeLabels[] = {"Alpha", "Sigma"};
-inline constexpr const char* kStereoModeLabels[] = {
-    "Mono", "Dual Mono", "M", "S", "M/S", "Stereo"};
-inline constexpr const char* kDrumTypeLabels[] = {"Toms",  "Kick", "Snare",
-                                                  "Room",  "OH",   "Parallel"};
-inline constexpr const char* kEasyModeLabels[] = {"Squish", "Lift"};
-inline constexpr const char* kEasyCharLabels[] = {"Normal", "Extreme"};
-inline constexpr const char* kSatTypeLabels[] = {"Soft", "Tape", "Hard"};
+    "670", "160", "Twin 78", "2254", "STA", "436", "864", "Mini", "DS1"};
 inline constexpr const char* kOversampleLabels[] = {"Off", "2x", "4x"};
-inline constexpr const char* kDistortionLabels[] = {"Off", "Dist 2", "Dist 3",
-                                                    "Clip"};
-inline constexpr const char* kMeterLabels[] = {"GR",   "+8", "+4", "Graph",
-                                               "Off",  "Curve"};
+inline constexpr const char* kDistortionLabels[] = {"Off", "On"};
+inline constexpr const char* kMeterLabels[] = {"GR",  "+8",  "+4",
+                                               "Graph", "Off", "Curve"};
 inline constexpr const char* kScSourceLabels[] = {"Internal", "External"};
 inline constexpr const char* kMsModeLabels[] = {"Stereo", "M/S", "Mid", "Side"};
 
@@ -111,7 +92,7 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
      false, nullptr, labels(kModelLabels)},
     {"power", "Power", "Compressor", 0.0, 1.0, 1.0, true, false, true, nullptr,
      {}},
-    {"input", "Input", "Compressor", 0.0, 1.0, 0.6, false, false, false,
+    {"input", "Input", "Compressor", 0.0, 1.0, 0.5, false, false, false,
      nullptr, {}},
     {"threshold", "Threshold", "Compressor", 0.0, 1.0, 0.5, false, false, false,
      nullptr, {}},
@@ -128,7 +109,7 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
     {"mix", "Mix", "Output", 0.0, 1.0, 1.0, false, false, false, nullptr, {}},
     {"sc_hpf", "Sidechain HPF", "Sidechain", 0.0, 1.0, 0.0, false, false, false,
      nullptr, {}},
-    {"distortion", "Distortion", "Output", 0.0, 3.0, 0.0, true, false, false,
+    {"distortion", "Limiter", "Compressor", 0.0, 1.0, 0.0, true, false, true,
      nullptr, labels(kDistortionLabels)},
     {"meter", "Meter", "Meter", 0.0, 5.0, 0.0, true, true, false, nullptr,
      labels(kMeterLabels)},
@@ -148,27 +129,12 @@ inline constexpr ParamSpec kParamSpecs[P_COUNT] = {
      nullptr, {}},
     {"knee", "Knee", "Compressor", 0.0, 1.0, 0.5, false, false, false, nullptr,
      {}},
-    {"sat_drive", "Sat Drive", "Compressor", 0.0, 1.0, 0.5, false, false, false,
+    {"sat_drive", "Crunch", "Compressor", 0.0, 1.0, 0.5, false, false, false,
      nullptr, {}},
-    {"attack_mode", "Attack Mode", "Compressor", 0.0, 1.0, 0.0, true, false,
-     false, nullptr, labels(kAttackModeLabels)},
-    {"stereo_mode", "Stereo Mode", "Compressor", 0.0, 5.0, 5.0, true, false,
-     false, nullptr, labels(kStereoModeLabels)},
-    {"beef", "Beef", "Compressor", 0.0, 1.0, 0.35, false, false, false, nullptr,
-     {}},
-    {"air", "Air", "Compressor", 0.0, 1.0, 0.2, false, false, false, nullptr, {}},
-    {"drum_type", "Drum Type", "Compressor", 0.0, 5.0, 2.0, true, false, false,
-     nullptr, labels(kDrumTypeLabels)},
-    {"easy_mode", "Character", "Compressor", 0.0, 1.0, 0.0, true, false, false,
-     nullptr, labels(kEasyModeLabels)},
-    {"easy_char", "Intensity", "Compressor", 0.0, 1.0, 0.0, true, false, false,
-     nullptr, labels(kEasyCharLabels)},
-    {"sat_type", "Saturation Type", "Compressor", 0.0, 2.0, 1.0, true, false,
-     false, nullptr, labels(kSatTypeLabels)},
     {"oversample", "Oversampling", "Oversampling", 0.0, 2.0, 0.0, true, false,
      false, nullptr, labels(kOversampleLabels)},
-    {"ms_mode", "Stereo Mode", "Output", 0.0, 3.0, 0.0, true, false,
-     false, nullptr, labels(kMsModeLabels)},
+    {"ms_mode", "Stereo Mode", "Output", 0.0, 3.0, 0.0, true, false, false,
+     nullptr, labels(kMsModeLabels)},
 };
 
 static_assert(sizeof(kParamSpecs) / sizeof(kParamSpecs[0]) == P_COUNT,
@@ -276,7 +242,7 @@ inline Controls controlsFrom(const Shared& s) {
   c.output = static_cast<float>(s.get(P_OUTPUT));
   c.mix = static_cast<float>(s.get(P_MIX));
   c.sidechainHpf = static_cast<float>(s.get(P_SC_HPF));
-  c.distortion = static_cast<float>(s.get(P_DISTORTION) / 3.0);
+  c.distortion = static_cast<float>(s.get(P_DISTORTION));
   c.limiterOn = s.get(P_LIMITER_ON) > 0.5;
   c.limitThreshold = static_cast<float>(s.get(P_LIMITER_THRESH));
   c.autoMakeup = s.get(P_AUTO_MAKEUP) > 0.5;
@@ -286,14 +252,6 @@ inline Controls controlsFrom(const Shared& s) {
   c.vcaAutoRelease = s.get(P_VCA_AUTO) > 0.5;
   c.knee = static_cast<float>(s.get(P_KNEE));
   c.satDrive = static_cast<float>(s.get(P_SAT_DRIVE));
-  c.attackMode = static_cast<float>(s.get(P_ATTACK_MODE));
-  c.stereoMode = static_cast<float>(s.get(P_STEREO_MODE));
-  c.beef = static_cast<float>(s.get(P_BEEF));
-  c.air = static_cast<float>(s.get(P_AIR));
-  c.drumType = static_cast<float>(s.get(P_DRUM_TYPE));
-  c.easyMode = static_cast<float>(s.get(P_EASY_MODE));
-  c.easyChar = static_cast<float>(s.get(P_EASY_CHAR));
-  c.satType = static_cast<float>(s.get(P_SAT_TYPE));
   c.oversample = static_cast<float>(s.get(P_OVERSAMPLE));
   c.msMode = static_cast<int>(s.get(P_MS_MODE) + 0.5);
   return c;

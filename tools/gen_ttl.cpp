@@ -33,11 +33,11 @@ constexpr const char* kUri =
     "https://github.com/tylorismusic-commits/comp-suite-extra";
 constexpr const char* kName = "Comp Suite Extra";
 constexpr const char* kShortDesc =
-    "Nineteen compressor models in one plugin";
+    "Nine compressor and limiter models in one plugin";
 constexpr const char* kDescription =
-    "The ten Comp Suite models plus nine Comp Suite EXTRA circuit-informed "
-    "originals: 670, 160, Twin 78, 2254, STA, 436, 864, Mini and DS1, with "
-    "parallel mix and an output limiter.";
+    "Nine Comp Suite EXTRA circuit-informed originals: 670, 160, Twin 78, "
+    "2254, STA, 436, 864, Mini and DS1, with parallel mix and an output "
+    "limiter.";
 constexpr const char* kLicense = "https://spdx.org/licenses/GPL-3.0-or-later.html";
 constexpr const char* kMaintainer = "tylorismusic";
 constexpr const char* kHomepage =

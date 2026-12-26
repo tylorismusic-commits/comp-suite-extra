@@ -14,8 +14,8 @@
 <https://github.com/tylorismusic-commits/comp-suite-extra>
     a lv2:Plugin , lv2:CompressorPlugin ;
     doap:name "Comp Suite Extra" ;
-    doap:shortdesc "Nineteen compressor models in one plugin" ;
-    doap:description "The ten Comp Suite models plus nine Comp Suite EXTRA circuit-informed originals: 670, 160, Twin 78, 2254, STA, 436, 864, Mini and DS1, with parallel mix and an output limiter."@en ;
+    doap:shortdesc "Nine compressor and limiter models in one plugin" ;
+    doap:description "Nine Comp Suite EXTRA circuit-informed originals: 670, 160, Twin 78, 2254, STA, 436, 864, Mini and DS1, with parallel mix and an output limiter."@en ;
     doap:license <https://spdx.org/licenses/GPL-3.0-or-later.html> ;
     doap:maintainer [
         foaf:name "tylorismusic" ;
@@ -23,7 +23,7 @@
     ] ;
     doap:homepage <https://github.com/tylorismusic-commits/comp-suite-extra> ;
     lv2:majorVersion 0 ;
-    lv2:minorVersion 1 ;
+    lv2:minorVersion 2 ;
     lv2:microVersion 0 ;
     lv2:binary <comp_suite_extra.so> ;
     rdfs:seeAlso <manifest.ttl> ;
@@ -63,27 +63,17 @@
         lv2:name "Model" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 18 ;
+        lv2:maximum 8 ;
         lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "76Blue" ] ,
-            [ rdf:value 1 ; rdfs:label "76Black" ] ,
-            [ rdf:value 2 ; rdfs:label "2A" ] ,
-            [ rdf:value 3 ; rdfs:label "3A" ] ,
-            [ rdf:value 4 ; rdfs:label "Xpress" ] ,
-            [ rdf:value 5 ; rdfs:label "VCA" ] ,
-            [ rdf:value 6 ; rdfs:label "Clean" ] ,
-            [ rdf:value 7 ; rdfs:label "Molot" ] ,
-            [ rdf:value 8 ; rdfs:label "Red" ] ,
-            [ rdf:value 9 ; rdfs:label "Easy" ] ,
-            [ rdf:value 10 ; rdfs:label "670" ] ,
-            [ rdf:value 11 ; rdfs:label "160" ] ,
-            [ rdf:value 12 ; rdfs:label "Twin 78" ] ,
-            [ rdf:value 13 ; rdfs:label "2254" ] ,
-            [ rdf:value 14 ; rdfs:label "STA" ] ,
-            [ rdf:value 15 ; rdfs:label "436" ] ,
-            [ rdf:value 16 ; rdfs:label "864" ] ,
-            [ rdf:value 17 ; rdfs:label "Mini" ] ,
-            [ rdf:value 18 ; rdfs:label "DS1" ] ;
+        lv2:scalePoint [ rdf:value 0 ; rdfs:label "670" ] ,
+            [ rdf:value 1 ; rdfs:label "160" ] ,
+            [ rdf:value 2 ; rdfs:label "Twin 78" ] ,
+            [ rdf:value 3 ; rdfs:label "2254" ] ,
+            [ rdf:value 4 ; rdfs:label "STA" ] ,
+            [ rdf:value 5 ; rdfs:label "436" ] ,
+            [ rdf:value 6 ; rdfs:label "864" ] ,
+            [ rdf:value 7 ; rdfs:label "Mini" ] ,
+            [ rdf:value 8 ; rdfs:label "DS1" ] ;
         pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
     ] ,
     [
@@ -103,7 +93,7 @@
         lv2:index 6 ;
         lv2:symbol "input" ;
         lv2:name "Input" ;
-        lv2:default 0.6 ;
+        lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
         pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
@@ -193,16 +183,15 @@
         a lv2:InputPort , lv2:ControlPort ;
         lv2:index 15 ;
         lv2:symbol "distortion" ;
-        lv2:name "Distortion" ;
+        lv2:name "Limiter" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
-        lv2:maximum 3 ;
+        lv2:maximum 1 ;
         lv2:integer true ;
+        lv2:toggled true ;
         lv2:scalePoint [ rdf:value 0 ; rdfs:label "Off" ] ,
-            [ rdf:value 1 ; rdfs:label "Dist 2" ] ,
-            [ rdf:value 2 ; rdfs:label "Dist 3" ] ,
-            [ rdf:value 3 ; rdfs:label "Clip" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#output> ;
+            [ rdf:value 1 ; rdfs:label "On" ] ;
+        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
@@ -317,7 +306,7 @@
         a lv2:InputPort , lv2:ControlPort ;
         lv2:index 25 ;
         lv2:symbol "sat_drive" ;
-        lv2:name "Sat Drive" ;
+        lv2:name "Crunch" ;
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
@@ -326,113 +315,6 @@
     [
         a lv2:InputPort , lv2:ControlPort ;
         lv2:index 26 ;
-        lv2:symbol "attack_mode" ;
-        lv2:name "Attack Mode" ;
-        lv2:default 0 ;
-        lv2:minimum 0 ;
-        lv2:maximum 1 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Alpha" ] ,
-            [ rdf:value 1 ; rdfs:label "Sigma" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 27 ;
-        lv2:symbol "stereo_mode" ;
-        lv2:name "Stereo Mode" ;
-        lv2:default 5 ;
-        lv2:minimum 0 ;
-        lv2:maximum 5 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Mono" ] ,
-            [ rdf:value 1 ; rdfs:label "Dual Mono" ] ,
-            [ rdf:value 2 ; rdfs:label "M" ] ,
-            [ rdf:value 3 ; rdfs:label "S" ] ,
-            [ rdf:value 4 ; rdfs:label "M/S" ] ,
-            [ rdf:value 5 ; rdfs:label "Stereo" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 28 ;
-        lv2:symbol "beef" ;
-        lv2:name "Beef" ;
-        lv2:default 0.35 ;
-        lv2:minimum 0 ;
-        lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 29 ;
-        lv2:symbol "air" ;
-        lv2:name "Air" ;
-        lv2:default 0.2 ;
-        lv2:minimum 0 ;
-        lv2:maximum 1 ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 30 ;
-        lv2:symbol "drum_type" ;
-        lv2:name "Drum Type" ;
-        lv2:default 2 ;
-        lv2:minimum 0 ;
-        lv2:maximum 5 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Toms" ] ,
-            [ rdf:value 1 ; rdfs:label "Kick" ] ,
-            [ rdf:value 2 ; rdfs:label "Snare" ] ,
-            [ rdf:value 3 ; rdfs:label "Room" ] ,
-            [ rdf:value 4 ; rdfs:label "OH" ] ,
-            [ rdf:value 5 ; rdfs:label "Parallel" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 31 ;
-        lv2:symbol "easy_mode" ;
-        lv2:name "Character" ;
-        lv2:default 0 ;
-        lv2:minimum 0 ;
-        lv2:maximum 1 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Squish" ] ,
-            [ rdf:value 1 ; rdfs:label "Lift" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 32 ;
-        lv2:symbol "easy_char" ;
-        lv2:name "Intensity" ;
-        lv2:default 0 ;
-        lv2:minimum 0 ;
-        lv2:maximum 1 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Normal" ] ,
-            [ rdf:value 1 ; rdfs:label "Extreme" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 33 ;
-        lv2:symbol "sat_type" ;
-        lv2:name "Saturation Type" ;
-        lv2:default 1 ;
-        lv2:minimum 0 ;
-        lv2:maximum 2 ;
-        lv2:integer true ;
-        lv2:scalePoint [ rdf:value 0 ; rdfs:label "Soft" ] ,
-            [ rdf:value 1 ; rdfs:label "Tape" ] ,
-            [ rdf:value 2 ; rdfs:label "Hard" ] ;
-        pg:group <https://github.com/tylorismusic-commits/comp-suite-extra#compressor> ;
-    ] ,
-    [
-        a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 34 ;
         lv2:symbol "oversample" ;
         lv2:name "Oversampling" ;
         lv2:default 0 ;
@@ -446,7 +328,7 @@
     ] ,
     [
         a lv2:InputPort , lv2:ControlPort ;
-        lv2:index 35 ;
+        lv2:index 27 ;
         lv2:symbol "ms_mode" ;
         lv2:name "Stereo Mode" ;
         lv2:default 0 ;
@@ -461,21 +343,21 @@
     ] ,
     [
         a lv2:AudioPort , lv2:InputPort ;
-        lv2:index 36 ;
+        lv2:index 28 ;
         lv2:symbol "sc_in_l" ;
         lv2:name "Sidechain Left" ;
         lv2:portProperty lv2:isSideChain ;
     ] ,
     [
         a lv2:AudioPort , lv2:InputPort ;
-        lv2:index 37 ;
+        lv2:index 29 ;
         lv2:symbol "sc_in_r" ;
         lv2:name "Sidechain Right" ;
         lv2:portProperty lv2:isSideChain ;
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 38 ;
+        lv2:index 30 ;
         lv2:symbol "gr_meter" ;
         lv2:name "Gain Reduction" ;
         lv2:default 0 ;
@@ -487,7 +369,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 39 ;
+        lv2:index 31 ;
         lv2:symbol "out_peak_l" ;
         lv2:name "Output Peak Left" ;
         lv2:default 0 ;
@@ -499,7 +381,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 40 ;
+        lv2:index 32 ;
         lv2:symbol "out_peak_r" ;
         lv2:name "Output Peak Right" ;
         lv2:default 0 ;
@@ -511,7 +393,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 41 ;
+        lv2:index 33 ;
         lv2:symbol "in_peak_l" ;
         lv2:name "Input Peak Left" ;
         lv2:default 0 ;
@@ -523,7 +405,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 42 ;
+        lv2:index 34 ;
         lv2:symbol "in_peak_r" ;
         lv2:name "Input Peak Right" ;
         lv2:default 0 ;
@@ -535,7 +417,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 43 ;
+        lv2:index 35 ;
         lv2:symbol "out_vu" ;
         lv2:name "Output VU" ;
         lv2:default 0 ;
@@ -547,7 +429,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 44 ;
+        lv2:index 36 ;
         lv2:symbol "sc_peak" ;
         lv2:name "Sidechain Peak" ;
         lv2:default 0 ;
@@ -559,7 +441,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 45 ;
+        lv2:index 37 ;
         lv2:symbol "sc_active" ;
         lv2:name "Sidechain Active" ;
         lv2:default 0 ;
@@ -571,7 +453,7 @@
     ] ,
     [
         a lv2:OutputPort , lv2:ControlPort ;
-        lv2:index 46 ;
+        lv2:index 38 ;
         lv2:symbol "latency" ;
         lv2:name "Latency" ;
         lv2:default 0 ;

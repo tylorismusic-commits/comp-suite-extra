@@ -26,14 +26,6 @@ int main() {
     sh.set(P_MIX, 1.0);
     sh.set(P_DISTORTION, 0.0);
     sh.set(P_SAT_DRIVE, 0.5);
-    sh.set(P_BEEF, 0.0);
-    sh.set(P_AIR, 0.0);
-    const bool extraModel = m >= static_cast<int>(Model::F670);
-    if (extraModel) {
-      // Zero trims for the raw level read, then print the trim suggestion.
-      sh.set(P_THRESHOLD, 0.5);
-      sh.set(P_KNEE, 0.5);
-    }
     // Measure with trim removed so the suggestion is independent of the table.
     const float savedTrim = kModelTrimDb[m];
     Engine engine;

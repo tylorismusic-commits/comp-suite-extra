@@ -6,60 +6,38 @@
 
 namespace comp {
 
-// Model selector, in the order shown on the style tabs.
+// Model selector, in the order shown on the style tabs.  Comp Suite Extra
+// carries only the nine EXTRA models; the ten Comp Suite classics stay in
+// Comp Suite itself.
 enum class Model : int {
-  Blue76 = 0,   // 1176-style FET, blue-stripe voicing
-  Black76 = 1,  // 1176-style FET, black-face voicing
-  Opto2A = 2,   // T4-style optical leveler, 2A-style
-  Opto3A = 3,   // T4-style optical leveler, 3A-style
-  Xpress = 4,   // diode-bridge style compressor with distortion modes
-  Vca = 5,      // SSL-style stereo bus VCA
-  Clean = 6,    // clean digital compressor
-  Molot = 7,    // character compressor with stereo modes and saturation
-  Red = 8,      // British Class-A VCA, compression then limiting
-  Easy = 9,     // drum-focused character compressor
-  // Comp Suite EXTRA models (circuit-informed originals).
-  F670 = 10,       // stereo variable-mu tube limiter (Fairchild 670 family)
-  D160 = 11,       // feed-forward RMS VCA compressor (dbx 160 family)
-  Twin78 = 12,     // two-channel FET limiter (Urei 1178 family)
-  N2254 = 13,      // diode-bridge transformer compressor (Neve 2254 family)
-  Sta = 14,        // slow vari-mu tube leveler (Gates STA-Level family)
-  A436 = 15,       // push-pull vari-mu tube compressor (Altec 436 family)
-  F864 = 16,       // broadcast vari-mu limiter (Federal AM864U family)
-  Mini = 17,       // solid-state vocal limiter (A&H Mini Limiter family)
-  Ds1 = 18,        // feed-forward VCA compressor (Drawmer DS-1 family)
-  Count = 19
+  F670 = 0,    // stereo variable-mu tube limiter (Fairchild 670 family)
+  D160 = 1,    // feed-forward RMS VCA compressor (dbx 160 family)
+  Twin78 = 2,  // two-channel FET limiter (Urei 1178 family)
+  N2254 = 3,   // diode-bridge transformer compressor (Neve 2254 family)
+  Sta = 4,     // slow vari-mu tube leveler (Gates STA-Level family)
+  A436 = 5,    // push-pull vari-mu tube compressor (Altec 436 family)
+  F864 = 6,    // broadcast vari-mu limiter (Federal AM864U family)
+  Mini = 7,    // solid-state vocal limiter (A&H Mini Limiter family)
+  Ds1 = 8,     // feed-forward VCA compressor (Drawmer DS-1 family)
+  Count = 9
 };
 
 // Output calibration so the models sit at roughly the same level when the
-// controls are in the same place.  Measured at noon settings
-// (input/output/makeup 0.5, attack/release 0.5, 4:1) on broadband programme
-// material and on a 100 Hz tone, then averaged so neither is more than about
-// 2 dB out.  The 76s are the anchor at the level where their OUTPUT reaches a
-// Tukan NC76 at noon; the other models are trimmed to them.  The output knob
-// is a trim around this calibrated level and does not change the dynamics.
+// controls are in the same place.  Measured at noon settings on
+// programme-like material (see tools/calibrate.cpp) and matched to the
+// Comp Suite reference level.  The output knob is a trim around this
+// calibrated level and does not change the dynamics.
 inline constexpr float kModelTrimDb[static_cast<std::size_t>(
     Model::Count)] = {
-    11.2f, // Blue76: reference, matching the NC76 at noon
-    12.0f, // Black76
-    4.5f,  // Opto2A
-    7.9f,  // Opto3A
-    8.5f,  // Xpress
-    4.0f,  // Vca
-    0.0f,  // Clean
-    0.0f,  // Molot
-    4.5f,  // Red
-    3.0f,  // Easy
-    // EXTRA models: calibrated in the plugin harness (see tools/calibrate).
-    0.0f,  // F670
-    2.7f,  // D160
-    -0.5f, // Twin78
-    1.8f,  // N2254
-    -0.1f, // Sta
-    0.5f,  // A436
-    0.8f,  // F864
-    0.6f,  // Mini
-    2.7f,  // Ds1
+    0.0f,   // F670
+    2.7f,   // D160
+    -0.5f,  // Twin78
+    1.8f,   // N2254
+    -0.1f,  // Sta
+    0.5f,   // A436
+    0.8f,   // F864
+    0.6f,   // Mini
+    2.7f,   // Ds1
 };
 
 // Every control is normalised to 0..1.  Each model maps the shared slots to
@@ -67,33 +45,25 @@ inline constexpr float kModelTrimDb[static_cast<std::size_t>(
 struct Controls {
   int model = 0;
   bool enabled = true;      // power / compress on
-  float input = 0.0f;       // Input gain (76, Xpress, Clean, Molot, Red, Easy)
-  float threshold = 0.5f;   // threshold, or 2A/3A Peak Reduction
-  float ratio = 0.5f;       // 76: 4/8/12/20/all, Xpress: ratio steps, VCA: 2..10, 2A: Limit switch
-  float attack = 0.5f;      // 76 steps 1..7, Xpress/VCA continuous
-  float release = 0.5f;
-  float makeup = 0.5f;      // 2A/3A Gain, VCA/Clean/Molot/Red make-up
-  float output = 0.5f;      // 76 and Xpress output, 2A output level switch
+  float input = 0.5f;       // Input drive (670, Twin 78, STA, 436, 864, Mini)
+  float threshold = 0.5f;   // 670, 160, 2254, DS1
+  float ratio = 0.5f;       // 160: compression 0..8; Twin 78/2254/DS1 ladder; 436: Compress/Limit
+  float attack = 0.5f;      // Twin 78, 2254, DS1
+  float release = 0.5f;     // 670: six-position time constant; others recovery
+  float makeup = 0.5f;      // 2254 only
+  float output = 0.5f;      // output trim, 0.5 = unity
   float mix = 1.0f;         // parallel blend, applied once by the engine
-  float sidechainHpf = 0.0f;
-  float distortion = 0.0f;  // Xpress: Off / Dist 2 / Dist 3 / Clip
-  bool limiterOn = false;   // output limiter, as in the reference suite
+  float sidechainHpf = 0.0f;  // 2254 only
+  float distortion = 0.0f;  // 2254: limiter section toggle (0 off, 1 on)
+  bool limiterOn = false;   // output limiter
   float limitThreshold = 0.5f;
   bool autoMakeup = false;  // track average reduction and restore the level
   bool externalSidechain = false;  // detect from the side-chain inputs
   bool truePeak = false;           // limiter detects inter-sample peaks
-  float link = 1.0f;               // VCA stereo link: 0 dual mono, 1 linked
-  bool vcaAutoRelease = false;     // VCA two-stage automatic release
-  float knee = 0.5f;               // Clean/Molot: 0..1
-  float satDrive = 0.5f;           // Molot: saturator drive, 0..1
-  float attackMode = 0.0f;         // Molot: 0 Alpha, 1 Sigma
-  float stereoMode = 5.0f;         // Molot: 0 Mono .. 5 Stereo
-  float beef = 0.35f;              // Easy: low end into the compressor
-  float air = 0.2f;                // Easy: top end after the compressor
-  float drumType = 2.0f;           // Easy: 0 Toms .. 5 Parallel
-  float easyMode = 0.0f;           // Easy: 0 Squish, 1 Lift
-  float easyChar = 0.0f;           // Easy: 0 Normal, 1 Extreme
-  float satType = 1.0f;            // Easy: 0 Soft, 1 Tape, 2 Hard
+  float link = 1.0f;               // 670 / Twin 78: 0 dual mono, 1 linked
+  bool vcaAutoRelease = false;     // DS1: depth-dependent auto release
+  float knee = 0.5f;               // 160: OverEasy knee; 864: Bias
+  float satDrive = 0.5f;           // Mini: Crunch
   float oversample = 0.0f;         // 0 Off, 1 2x, 2 4x
   int msMode = 0;                  // 0 stereo, 1 M/S, 2 mid, 3 side
 };

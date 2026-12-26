@@ -30,7 +30,7 @@ int main() {
   {
     // A preset must switch the compressor model, not just the controls.
     Shared shared;
-    shared.set(P_MODEL, 5);  // VCA
+    shared.set(P_MODEL, 5);  // 436
     Panel panel;
     PanelState state;
     cairo_surface_t* surf =
@@ -39,7 +39,7 @@ int main() {
     panel.draw(cr, shared, state);
 
     // Click the "next preset" arrow: from Init it applies the first preset,
-    // which is a 76Blue (model 0).
+    // which is a 670 (model 0).
     panel.pointerDown(shared, state, 72 + 330 - 18, 32, false);
     panel.pointerUp();
 
@@ -114,33 +114,47 @@ int main() {
   }
 
   {
-    // 76 attack and release accept the faceplate positions 1..7 as typed
-    // values, and still accept a time with a unit suffix.
+    // Typed values map to the physical units of the EXTRA models.
     Shared shared;
-    shared.set(P_MODEL, 0);
+    shared.set(P_MODEL, 0);  // 670
     double v = -1.0;
-    check(parseParamValue(shared, P_ATTACK, "1", &v) &&
-              std::fabs(v - 0.0) < 1e-9,
-          "76 attack typed 1 = position 1");
-    check(parseParamValue(shared, P_ATTACK, "3", &v) &&
-              std::fabs(v - 2.0 / 6.0) < 1e-9,
-          "76 attack typed 3 = position 3");
-    check(parseParamValue(shared, P_ATTACK, "7", &v) &&
+    check(parseParamValue(shared, P_RELEASE, "3", &v) &&
+              std::fabs(v - 0.4) < 1e-9,
+          "670 typed 3 selects time position 3");
+    check(parseParamValue(shared, P_RELEASE, "5 s", &v) &&
+              std::fabs(v - 0.6) < 1e-6,
+          "670 typed 5 s selects position 4");
+    check(formatParamValue(shared, P_RELEASE, 0.4) == "2 s",
+          "670 time position 3 reads as 2 s");
+    check(formatParamValue(shared, P_THRESHOLD, 0.5) == "-12.0 dB",
+          "670 threshold reads in dB");
+    Shared s160;
+    s160.set(P_MODEL, 1);
+    check(formatParamValue(s160, P_RATIO, 4.0) == "4.5:1",
+          "160 compression reads as a ratio");
+    Shared s2254;
+    s2254.set(P_MODEL, 3);
+    check(formatParamValue(s2254, P_DISTORTION, 1.0) == "On" &&
+              formatParamValue(s2254, P_DISTORTION, 0.0) == "Off",
+          "2254 limiter toggle reads On/Off");
+    Shared s436;
+    s436.set(P_MODEL, 5);
+    check(formatParamValue(s436, P_RATIO, 1.0) == "Limit" &&
+              formatParamValue(s436, P_RATIO, 0.0) == "Compress",
+          "436 ratio reads Compress/Limit");
+    check(parseParamValue(s436, P_RATIO, "limit", &v) &&
               std::fabs(v - 1.0) < 1e-9,
-          "76 attack typed 7 = position 7");
-    check(parseParamValue(shared, P_RELEASE, "5", &v) &&
-              std::fabs(v - 4.0 / 6.0) < 1e-9,
-          "76 release typed 5 = position 5");
-    check(parseParamValue(shared, P_ATTACK, "200 us", &v) &&
-              std::fabs(v - 0.5) < 1e-6,
-          "76 attack typed 200 us still means a time");
-    check(formatEditValue(shared, P_ATTACK, 2.0 / 6.0) == "3",
-          "76 attack bubble shows the position");
+          "436 typed Limit");
+    Shared sMini;
+    sMini.set(P_MODEL, 7);
+    check(formatParamValue(sMini, P_SAT_DRIVE, 0.6) == "60%",
+          "Mini crunch reads percent");
   }
 
   {
     // Double-click restores the current preset's value, not the factory
-    // default the preset overrides.
+    // default the preset overrides.  The first preset is 670 Vocal Glue and
+    // sets the time-constant knob.
     Shared shared;
     Panel panel;
     PanelState state;
@@ -151,26 +165,26 @@ int main() {
 
     panel.pointerDown(shared, state, 72 + 330 - 18, 32, false);  // first preset
     panel.pointerUp();
-    const double presetAttack = shared.get(P_ATTACK);
-    double expectedAttack = -1.0;
+    const double presetRelease = shared.get(P_RELEASE);
+    double expectedRelease = -1.0;
     for (const PresetValue& v : kPresets[0].values) {
-      if (v.param == static_cast<int>(P_ATTACK)) {
-        expectedAttack = v.value;
+      if (v.param == static_cast<int>(P_RELEASE)) {
+        expectedRelease = v.value;
       }
     }
-    check(expectedAttack >= 0.0 &&
-              std::fabs(presetAttack - expectedAttack) < 1e-6,
-          "preset sets the attack value");
+    check(expectedRelease >= 0.0 &&
+              std::fabs(presetRelease - expectedRelease) < 1e-6,
+          "preset sets the time-constant value");
 
-    shared.set(P_ATTACK, 0.95);
-    panel.pointerDown(shared, state, 320, 552, false);  // single click
+    shared.set(P_RELEASE, 0.95);
+    panel.pointerDown(shared, state, 400, 424, false);  // single click
     panel.pointerUp();
-    check(std::fabs(shared.get(P_ATTACK) - 0.95) < 1e-6,
+    check(std::fabs(shared.get(P_RELEASE) - 0.95) < 1e-6,
           "single click leaves the knob alone");
 
-    panel.pointerDown(shared, state, 320, 552, false);  // double click
+    panel.pointerDown(shared, state, 400, 424, false);  // double click
     panel.pointerUp();
-    check(std::fabs(shared.get(P_ATTACK) - presetAttack) < 1e-6,
+    check(std::fabs(shared.get(P_RELEASE) - presetRelease) < 1e-6,
           "double click restores the preset value");
 
     cairo_destroy(cr);
@@ -187,16 +201,15 @@ int main() {
     cairo_t* cr = cairo_create(surf);
     panel.draw(cr, shared, state);
     shared.set(P_RELEASE, 0.95);
-    panel.pointerDown(shared, state, 480, 552, false);
+    panel.pointerDown(shared, state, 400, 424, false);
     panel.pointerUp();
-    panel.pointerDown(shared, state, 480, 552, false);
+    panel.pointerDown(shared, state, 400, 424, false);
     panel.pointerUp();
     check(std::fabs(shared.get(P_RELEASE) - kParamSpecs[P_RELEASE].def) < 1e-6,
           "double click without a preset restores the default");
     cairo_destroy(cr);
     cairo_surface_destroy(surf);
   }
-
 
   {
     // Full user preset workflow: save, recall, rename, duplicate, export,
@@ -320,65 +333,48 @@ int main() {
   }
 
   {
-    // Molot owns its Stereo Mode knob; the global M/S cycle is hidden for it.
+    // Model tabs select their model; the 2254's side-chain page swaps the
+    // SC HPF knob for the limiter toggle.
     Shared shared;
     Panel panel;
     PanelState state;
-    state.rightPage = 1;
     cairo_surface_t* surf =
         cairo_image_surface_create(CAIRO_FORMAT_RGB24, kPanelWidth, kPanelHeight);
     cairo_t* cr = cairo_create(surf);
-    shared.set(P_MODEL, 7.0);
     panel.draw(cr, shared, state);
-    bool hasGlobalMs = false;
-    bool hasMolotStereo = false;
-    for (const auto& r : panel.widgetRects()) {
-      hasGlobalMs = hasGlobalMs || r.param == P_MS_MODE;
-      hasMolotStereo = hasMolotStereo || r.param == P_STEREO_MODE;
-    }
-    check(!hasGlobalMs, "Molot hides the global M/S pill");
-    check(hasMolotStereo, "Molot keeps its own stereo knob");
-
-    shared.set(P_MODEL, 5.0);
-    shared.set(P_MS_MODE, 1.0);
-    panel.draw(cr, shared, state);
-    hasGlobalMs = false;
-    for (const auto& r : panel.widgetRects()) {
-      hasGlobalMs = hasGlobalMs || r.param == P_MS_MODE;
-    }
-    check(hasGlobalMs, "VCA keeps the global M/S pill");
-
-    // The tab strip is two rows now, so find tabs by their label instead of
-    // hard-coded strip positions.
     auto clickTab = [&](const char* name) {
-      bool found = false;
       for (const auto& r : panel.widgetRects()) {
         if (r.param == P_MODEL && r.label && std::strcmp(r.label, name) == 0) {
           panel.pointerDown(shared, state, r.x + r.w * 0.5,
                             r.y + r.h * 0.5, false);
           panel.pointerUp();
-          found = true;
-          break;
+          return true;
         }
       }
-      return found;
+      return false;
     };
-
-    // Flipping from VCA in M/S gives Molot's own knob the same setting.
-    clickTab("Molot");
-    check(shared.get(P_MODEL) == 7.0, "Molot tab selects Molot");
-    check(shared.get(P_STEREO_MODE) == 4.0,
-          "Molot stereo knob follows global M/S");
+    check(clickTab("2254"), "2254 tab is present");
+    check(shared.get(P_MODEL) == 3.0, "2254 tab selects 2254");
+    state.rightPage = 0;
     panel.draw(cr, shared, state);
-
-    // And leaving Molot in Side carries that back to the global pill.
-    shared.set(P_STEREO_MODE, 3.0);
+    bool hasHpf = false;
+    bool hasLimiterToggle = false;
+    for (const auto& r : panel.widgetRects()) {
+      hasHpf = hasHpf || r.param == P_SC_HPF;
+      hasLimiterToggle = hasLimiterToggle || r.param == P_DISTORTION;
+    }
+    check(hasHpf && !hasLimiterToggle, "2254 side-chain page shows SC HPF only");
+    state.rightPage = 1;
     panel.draw(cr, shared, state);
-    clickTab("VCA");
-    panel.pointerUp();
-    check(shared.get(P_MODEL) == 5.0, "VCA tab selects VCA");
-    check(shared.get(P_MS_MODE) == 3.0,
-          "global M/S follows Molot's stereo knob");
+    hasHpf = false;
+    hasLimiterToggle = false;
+    for (const auto& r : panel.widgetRects()) {
+      hasHpf = hasHpf || r.param == P_SC_HPF;
+      hasLimiterToggle = hasLimiterToggle || r.param == P_DISTORTION;
+    }
+    check(!hasHpf && hasLimiterToggle, "2254 output page shows the limiter toggle");
+    check(clickTab("670"), "670 tab is present");
+    check(shared.get(P_MODEL) == 0.0, "670 tab selects 670");
     cairo_destroy(cr);
     cairo_surface_destroy(surf);
   }

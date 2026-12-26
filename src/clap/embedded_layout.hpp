@@ -1,7 +1,7 @@
 // Comp Suite Extra — REAPER TCP/MCP embedded layout
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// The control set changes with the selected compressor model, just like the
+// The control set changes with the selected EXTRA model, just like the
 // plug-in's main panel: global options, the model's own controls, then output.
 #pragma once
 
@@ -54,7 +54,7 @@ struct Plan {
 
 inline Plan makePlan(int model) {
   Plan p;
-  const int m = std::clamp(model, 0, 18);
+  const int m = std::clamp(model, 0, 8);
   p.title = kModelLabels[m];
   auto K = [&](uint32_t id, const char* label) {
     p.knobs.push_back({Kind::Knob, id, label});
@@ -63,91 +63,39 @@ inline Plan makePlan(int model) {
     p.pills.push_back({Kind::Pill, id, label});
   };
   switch (m) {
-    case 0:
-    case 1:  // 76Blue / 76Black
-      K(P_INPUT, "INPUT"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
-      K(P_RATIO, "RATIO"); K(P_MAKEUP, "MAKE UP"); K(P_MIX, "MIX");
-      break;
-    case 2:  // 2A
-      K(P_THRESHOLD, "PEAK RED"); K(P_RATIO, "MODE"); K(P_MAKEUP, "GAIN");
-      K(P_MIX, "MIX");
-      break;
-    case 3:  // 3A
-      K(P_THRESHOLD, "PEAK RED"); K(P_MAKEUP, "GAIN"); K(P_MIX, "MIX");
-      break;
-    case 4:  // Xpress
-      K(P_INPUT, "INPUT"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
-      K(P_RATIO, "RATIO"); K(P_SC_HPF, "SC HPF"); K(P_MIX, "MIX");
-      T(P_DISTORTION, "");
-      break;
-    case 5:  // VCA
-      K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_MAKEUP, "MAKE UP");
-      K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE"); K(P_VCA_LINK, "LINK");
-      K(P_SC_HPF, "SC HPF"); K(P_MIX, "MIX");
-      T(P_VCA_AUTO, "AUTO REL");
-      break;
-    case 6:  // Clean
-      K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_MAKEUP, "MAKE UP");
-      K(P_KNEE, "KNEE"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
-      K(P_INPUT, "INPUT"); K(P_SC_HPF, "SC HPF"); K(P_MIX, "MIX");
-      T(P_DISTORTION, "");
-      break;
-    case 7:  // Molot
-      K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_MAKEUP, "MAKE UP");
-      K(P_KNEE, "KNEE"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
-      K(P_INPUT, "INPUT"); K(P_SAT_DRIVE, "SAT DRIVE"); K(P_SC_HPF, "SC HPF");
-      K(P_MIX, "DRY/WET");
-      T(P_DISTORTION, ""); T(P_ATTACK_MODE, ""); T(P_STEREO_MODE, "");
-      break;
-    case 8:  // Red
-      K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_MAKEUP, "MAKE UP");
-      K(P_KNEE, "KNEE"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
-      K(P_INPUT, "INPUT"); K(P_SC_HPF, "SC HPF");
-      T(P_VCA_AUTO, "AUTO REL");
-      break;
-    case 9:  // Easy
-      K(P_THRESHOLD, "THRESH"); K(P_BEEF, "BEEF"); K(P_AIR, "AIR");
-      K(P_SAT_DRIVE, "SAT DRIVE"); K(P_DRUM_TYPE, "DRUM TYPE");
-      K(P_SAT_TYPE, "SAT TYPE"); K(P_INPUT, "INPUT"); K(P_SC_HPF, "SC HPF");
-      K(P_MIX, "MIX");
-      T(P_EASY_MODE, ""); T(P_EASY_CHAR, "");
-      break;
-    case 10:  // 670
+    case 0:  // 670
       K(P_INPUT, "INPUT"); K(P_THRESHOLD, "THRESH"); K(P_RELEASE, "TIME");
       K(P_VCA_LINK, "LINK"); K(P_MIX, "MIX");
       break;
-    case 11:  // 160
+    case 1:  // 160
       K(P_THRESHOLD, "THRESH"); K(P_RATIO, "COMPRESS"); K(P_KNEE, "OVER EASY");
       K(P_MIX, "MIX");
       break;
-    case 12:  // Twin 78
+    case 2:  // Twin 78
       K(P_INPUT, "INPUT"); K(P_ATTACK, "ATTACK"); K(P_RELEASE, "RELEASE");
       K(P_RATIO, "RATIO"); K(P_VCA_LINK, "LINK"); K(P_MIX, "MIX");
       break;
-    case 13:  // 2254
+    case 3:  // 2254
       K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_ATTACK, "ATTACK");
       K(P_RELEASE, "RELEASE"); K(P_MAKEUP, "MAKE UP"); K(P_SC_HPF, "SC HPF");
       K(P_MIX, "MIX"); T(P_DISTORTION, "LIMIT");
       break;
-    case 14:  // STA
+    case 4:  // STA
       K(P_INPUT, "INPUT"); K(P_RELEASE, "RECOVERY"); K(P_MIX, "MIX");
       break;
-    case 15:  // 436
+    case 5:  // 436
       K(P_INPUT, "INPUT"); K(P_RELEASE, "RECOVERY"); K(P_MIX, "MIX");
       T(P_RATIO, "LIMIT");
       break;
-    case 16:  // 864
+    case 6:  // 864
       K(P_INPUT, "INPUT"); K(P_KNEE, "BIAS"); K(P_MIX, "MIX");
       break;
-    case 17:  // Mini
+    case 7:  // Mini
       K(P_INPUT, "DRIVE"); K(P_SAT_DRIVE, "CRUNCH"); K(P_MIX, "MIX");
       break;
-    case 18:  // DS1
+    default:  // 8 DS1
       K(P_THRESHOLD, "THRESH"); K(P_RATIO, "RATIO"); K(P_ATTACK, "ATTACK");
       K(P_RELEASE, "RELEASE"); K(P_MIX, "MIX"); T(P_VCA_AUTO, "AUTO REL");
-      break;
-    default:
-      K(P_THRESHOLD, "THRESH"); K(P_MIX, "MIX");
       break;
   }
   return p;
@@ -333,11 +281,17 @@ inline Layout buildGridLayout(double W, double viewH, int model) {
     double ry = section("OUTPUT", h);
     addKnobRow(L, cx, cellW, ry, L.knobH, L.rowGap,
                {{Kind::Knob, P_LIMITER_THRESH, "LIMIT"}});
-    const double faderW = cw * 0.50;
-    L.cells.push_back(
-        {Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, faderW, L.faderH});
-    const double mg = clampd(W * 0.01, 1.0, 3.0);
-    L.meterRect = {cx + faderW + mg, ry, cw - faderW - mg, L.faderH};
+    // 2254 has no output trim (its level is the Make-up knob), so it shows
+    // the meter only; the other models get the output fader.
+    if (model != 3) {
+      const double faderW = cw * 0.50;
+      L.cells.push_back(
+          {Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, faderW, L.faderH});
+      const double mg = clampd(W * 0.01, 1.0, 3.0);
+      L.meterRect = {cx + faderW + mg, ry, cw - faderW - mg, L.faderH};
+    } else {
+      L.meterRect = {cx, ry, cw, L.faderH};
+    }
   }
   return L;
 }
@@ -438,11 +392,15 @@ inline Layout buildListLayout(double W, double viewH, int model) {
     double ry = section("OUTPUT", secHeadH + 2 * boxPad + rowH + rowGap +
                                       faderH);
     oneKnob(ry, P_LIMITER_THRESH, "LIMIT");
-    const double faderW = cw * 0.60;
-    L.cells.push_back(
-        {Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, faderW, faderH});
-    const double mg = clampd(W * 0.015, 1.0, 3.0);
-    L.meterRect = {cx + faderW + mg, ry, cw - faderW - mg, faderH};
+    if (model != 3) {
+      const double faderW = cw * 0.60;
+      L.cells.push_back(
+          {Kind::Fader, P_OUTPUT, "OUTPUT", cx, ry, faderW, faderH});
+      const double mg = clampd(W * 0.015, 1.0, 3.0);
+      L.meterRect = {cx + faderW + mg, ry, cw - faderW - mg, faderH};
+    } else {
+      L.meterRect = {cx, ry, cw, faderH};
+    }
   }
   return L;
 }

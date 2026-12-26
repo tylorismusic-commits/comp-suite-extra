@@ -5,25 +5,18 @@
 #include <algorithm>
 #include <cmath>
 
-#include "clean.hpp"
 #include "common.hpp"
-#include "molot.hpp"
-#include "easy.hpp"
-#include "red.hpp"
 #include "controls.hpp"
 #include "extra_models.hpp"
-#include "distressor.hpp"
-#include "fet.hpp"
-#include "optical.hpp"
 #include "oversample.hpp"
 #include "truepeak.hpp"
-#include "vca.hpp"
 
 namespace comp {
 
-// Hosts every compressor model.  Only the selected model runs, except
-// during a short crossfade when the selection changes, so switching between
-// models does not click.  Mix and bypass are applied here, sample by sample.
+// Hosts the nine Comp Suite EXTRA models.  Only the selected model runs,
+// except during a short crossfade when the selection changes, so switching
+// between models does not click.  Mix and bypass are applied here, sample by
+// sample.
 //
 // The whole signal path can run at 1x, 2x or 4x.  The models are prepared at
 // the internal rate, so their time constants stay in real time; the engine's
@@ -128,16 +121,6 @@ public:
   }
 
   void reset() noexcept {
-    blue_.reset();
-    black_.reset();
-    la2a_.reset();
-    la3a_.reset();
-    xpress_.reset();
-    vca_.reset();
-    clean_.reset();
-    molot_.reset();
-    red_.reset();
-    easy_.reset();
     extra_.resetAll();
     os_.reset();
     scOs_.reset();
@@ -169,16 +152,6 @@ private:
   void configureRate(int factor) noexcept {
     factor_ = factor;
     osRate_ = baseRate_ * static_cast<float>(factor_);
-    blue_.prepare(osRate_, FetLimiter::Variant::Blue);
-    black_.prepare(osRate_, FetLimiter::Variant::Black);
-    la2a_.prepare(osRate_, OptoLeveler::Variant::LA2A);
-    la3a_.prepare(osRate_, OptoLeveler::Variant::LA3A);
-    xpress_.prepare(osRate_);
-    vca_.prepare(osRate_);
-    clean_.prepare(osRate_);
-    molot_.prepare(osRate_);
-    red_.prepare(osRate_);
-    easy_.prepare(osRate_);
     extra_.prepare(osRate_);
 
     fadeStep_ = 1.0f / std::max(1.0f, 0.02f * osRate_);
@@ -207,32 +180,7 @@ private:
 
   float processModel(int index, float& l, float& r,
                      const SidechainFrame& sc) noexcept {
-    float gr = 0.0f;
-    switch (static_cast<Model>(index)) {
-      case Model::Blue76: gr = blue_.process(l, r, sc); break;
-      case Model::Black76: gr = black_.process(l, r, sc); break;
-      case Model::Opto2A: gr = la2a_.process(l, r, sc); break;
-      case Model::Opto3A: gr = la3a_.process(l, r, sc); break;
-      case Model::Xpress: gr = xpress_.process(l, r, sc); break;
-      case Model::Vca: gr = vca_.process(l, r, sc); break;
-      case Model::Clean: gr = clean_.process(l, r, sc); break;
-      case Model::Molot: gr = molot_.process(l, r, sc); break;
-      case Model::Red: gr = red_.process(l, r, sc); break;
-      case Model::Easy: gr = easy_.process(l, r, sc); break;
-      case Model::F670:
-      case Model::D160:
-      case Model::Twin78:
-      case Model::N2254:
-      case Model::Sta:
-      case Model::A436:
-      case Model::F864:
-      case Model::Mini:
-      case Model::Ds1:
-        gr = extra_.process(index, l, r, sc);
-        break;
-      default: return 0.0f;
-    }
-    return gr;
+    return extra_.process(index, l, r, sc);
   }
 
   // The per-sample path.  `frames` are at the internal (possibly oversampled)
@@ -241,12 +189,7 @@ private:
                     const float* scLeft, const float* scRight,
                     Stats& st) noexcept {
     const bool scReady = scLeft && scRight;
-    // Molot has its own Stereo Mode control; the global M/S pill is hidden
-    // for that model, so do not let a stale global setting affect it.
-    const int msMode =
-        active_ == static_cast<int>(Model::Molot)
-            ? 0
-            : std::clamp(controls_.msMode, 0, 3);
+    const int msMode = std::clamp(controls_.msMode, 0, 3);
     for (int i = 0; i < frames; ++i) {
       // A host may hand us NaN, inf, or absurd values from a broken bus.  A
       // single one would poison every recursive state in the model, so the
@@ -338,23 +281,15 @@ private:
       // dry signal whatever the mix setting is.
       const float wetMix = on * mix;
 
-      // Clean's colour sees the untrimmed model output, then the calibration
-      // trim sets the model's level, then the limiter protects that final
-      // level.  The trim never changes the colour's drive or the detector.
-      if (active_ == static_cast<int>(Model::Clean) && controls_.enabled) {
-        clean_.postColour(wetL, wetR);
-      }
-
       // Model level calibration: applied to the wet path only, after the
       // model's colour, so it changes level without touching dynamics.
       const float trim = dbToGain(kModelTrimDb[active_]);
       wetL *= trim;
       wetR *= trim;
 
-      if (controls_.limiterOn && on > 0.001f &&
-          active_ != static_cast<int>(Model::Red)) {
+      if (controls_.limiterOn && on > 0.001f) {
         // Output limiter: stereo-linked peak limiter with a hard safety
-        // ceiling, matching the limiter section in the reference layout.
+        // ceiling.
         const float samplePeak = std::max(std::fabs(wetL), std::fabs(wetR));
         float peakNow = samplePeak;
         if (controls_.truePeak) {
@@ -406,44 +341,10 @@ private:
   }
 
   void applyControls(int index, const Controls& c) noexcept {
-    switch (static_cast<Model>(index)) {
-      case Model::Blue76: blue_.setControls(c); break;
-      case Model::Black76: black_.setControls(c); break;
-      case Model::Opto2A: la2a_.setControls(c); break;
-      case Model::Opto3A: la3a_.setControls(c); break;
-      case Model::Xpress: xpress_.setControls(c); break;
-      case Model::Vca: vca_.setControls(c); break;
-      case Model::Clean: clean_.setControls(c); break;
-      case Model::Molot: molot_.setControls(c); break;
-      case Model::Red: red_.setControls(c); break;
-      case Model::Easy: easy_.setControls(c); break;
-      default:
-        if (index >= static_cast<int>(Model::F670)) {
-          extra_.apply(index, c);
-        }
-        break;
-    }
+    extra_.apply(index, c);
   }
 
-  void resetModel(int index) noexcept {
-    switch (static_cast<Model>(index)) {
-      case Model::Blue76: blue_.reset(); break;
-      case Model::Black76: black_.reset(); break;
-      case Model::Opto2A: la2a_.reset(); break;
-      case Model::Opto3A: la3a_.reset(); break;
-      case Model::Xpress: xpress_.reset(); break;
-      case Model::Vca: vca_.reset(); break;
-      case Model::Clean: clean_.reset(); break;
-      case Model::Molot: molot_.reset(); break;
-      case Model::Red: red_.reset(); break;
-      case Model::Easy: easy_.reset(); break;
-      default:
-        if (index >= static_cast<int>(Model::F670)) {
-          extra_.reset(index);
-        }
-        break;
-    }
-  }
+  void resetModel(int index) noexcept { extra_.reset(index); }
 
   float baseRate_ = 48000.0f;
   float osRate_ = 48000.0f;
@@ -466,16 +367,6 @@ private:
   float limiterRelease_ = 0.0f;
   Smoothed mixSmooth_;
   Smoothed enableSmooth_;
-  FetLimiter blue_;
-  FetLimiter black_;
-  OptoLeveler la2a_;
-  OptoLeveler la3a_;
-  Distressor xpress_;
-  BusVca vca_;
-  CleanCompressor clean_;
-  MolotCompressor molot_;
-  RedCompressor red_;
-  EasyCompressor easy_;
   ExtraBank extra_;
   Oversampler os_;
   Oversampler scOs_;

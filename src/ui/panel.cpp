@@ -42,136 +42,11 @@ struct Skin {
   Rgb screw;
 };
 
-enum Model { kBlue76, kBlack76, kOpto2A, kOpto3A, kXpress, kVca, kClean,
-             kMolot, kRed, kEasy, kF670, kD160, kTwin78, kN2254, kSta, kA436,
-             kF864, kMini, kDs1 };
+enum Model { kF670, kD160, kTwin78, kN2254, kSta, kA436, kF864, kMini,
+             kDs1 };
 
 Skin skinFor(int model) {
   switch (model) {
-    case kBlue76:
-      return {"76Blue  -  FET limiter",
-              {0.85, 0.87, 0.89}, {0.70, 0.73, 0.76},
-              {0.08, 0.08, 0.08}, {0.25, 0.25, 0.25},
-              {0.17, 0.18, 0.20},
-              {0.45, 0.48, 0.52}, {0.92, 0.93, 0.94}, {0.15, 0.16, 0.18}, {0.05, 0.05, 0.05},
-              {0.10, 0.10, 0.10}, {0.90, 0.85, 0.74}, {0.07, 0.07, 0.07}, {0.12, 0.12, 0.12},
-              {0.18, 0.42, 0.62}, true,
-              {0.82, 0.84, 0.87}, {0.45, 0.48, 0.52}, {0.10, 0.10, 0.10}, {0.05, 0.05, 0.05},
-              true,
-              {0.08, 0.08, 0.08}, {0.94, 0.94, 0.94}, {0.92, 0.92, 0.92}, {0.05, 0.05, 0.05},
-              {0.35, 0.37, 0.40}};
-    case kBlack76:
-      return {"76Black  -  FET limiter",
-              {0.13, 0.13, 0.13}, {0.05, 0.05, 0.05},
-              {0.91, 0.91, 0.91}, {0.55, 0.55, 0.55},
-              {0.05, 0.05, 0.05},
-              {0.17, 0.17, 0.17}, {0.30, 0.30, 0.30}, {0.55, 0.55, 0.55}, {1.0, 1.0, 1.0},
-              {0.16, 0.16, 0.16}, {0.93, 0.90, 0.80}, {0.07, 0.07, 0.07}, {0.12, 0.12, 0.12},
-              {0.05, 0.05, 0.05}, false,
-              {0.83, 0.84, 0.86}, {0.40, 0.42, 0.45}, {0.09, 0.09, 0.09}, {0.02, 0.02, 0.02},
-              true,
-              {0.06, 0.06, 0.06}, {0.94, 0.94, 0.94}, {0.92, 0.92, 0.92}, {0.05, 0.05, 0.05},
-              {0.45, 0.45, 0.45}};
-    case kOpto2A:
-      return {"2A  -  optical leveler",
-              {0.87, 0.87, 0.85}, {0.76, 0.76, 0.74},
-              {0.10, 0.10, 0.10}, {0.33, 0.33, 0.33},
-              {0.20, 0.20, 0.20},
-              {0.75, 0.75, 0.73}, {0.94, 0.94, 0.92}, {0.20, 0.20, 0.20}, {0.0, 0.0, 0.0},
-              {0.35, 0.37, 0.39}, {0.91, 0.86, 0.75}, {0.07, 0.07, 0.07}, {0.12, 0.12, 0.12},
-              {0.35, 0.37, 0.39}, false,
-              {0.84, 0.84, 0.82}, {0.40, 0.40, 0.39}, {0.06, 0.06, 0.06}, {0.05, 0.05, 0.05},
-              true,
-              {0.22, 0.22, 0.22}, {0.90, 0.90, 0.88}, {0.10, 0.10, 0.10}, {0.0, 0.0, 0.0},
-              {0.45, 0.45, 0.45}};
-    case kOpto3A:
-      return {"3A  -  optical leveler",
-              {0.08, 0.08, 0.08}, {0.03, 0.03, 0.03},
-              {0.93, 0.93, 0.93}, {0.60, 0.60, 0.60},
-              {0.03, 0.03, 0.03},
-              {0.15, 0.15, 0.15}, {0.30, 0.30, 0.30}, {0.56, 0.56, 0.56}, {1.0, 1.0, 1.0},
-              {0.19, 0.19, 0.19}, {0.91, 0.87, 0.77}, {0.07, 0.07, 0.07}, {0.12, 0.12, 0.12},
-              {0.19, 0.19, 0.19}, false,
-              {0.81, 0.83, 0.86}, {0.45, 0.47, 0.50}, {0.09, 0.09, 0.09}, {0.04, 0.04, 0.04},
-              true,
-              {0.07, 0.07, 0.07}, {0.93, 0.93, 0.93}, {0.90, 0.90, 0.90}, {0.05, 0.05, 0.05},
-              {0.40, 0.40, 0.40}};
-    case kXpress:
-      return {"Xpress  -  diode compressor",
-              {0.12, 0.12, 0.12}, {0.06, 0.06, 0.06},
-              {0.94, 0.94, 0.94}, {0.58, 0.58, 0.58},
-              {0.06, 0.06, 0.06},
-              {0.16, 0.16, 0.16}, {0.32, 0.32, 0.32}, {0.56, 0.56, 0.56}, {1.0, 1.0, 1.0},
-              {0.17, 0.17, 0.17}, {0.83, 0.80, 0.72}, {0.07, 0.07, 0.07}, {0.12, 0.12, 0.12},
-              {0.17, 0.17, 0.17}, false,
-              {0.78, 0.80, 0.83}, {0.38, 0.40, 0.43}, {0.20, 0.20, 0.20}, {0.05, 0.05, 0.05},
-              false,
-              {0.08, 0.08, 0.08}, {0.95, 0.95, 0.95}, {0.92, 0.92, 0.92}, {0.05, 0.05, 0.05},
-              {0.40, 0.40, 0.40}};
-    case kEasy:
-      return {"Easy  -  drum character compressor",
-              {0.16, 0.42, 0.52}, {0.10, 0.30, 0.38},
-              {0.92, 0.94, 0.93}, {0.62, 0.72, 0.74},
-              {0.09, 0.20, 0.25},
-              {0.22, 0.45, 0.53}, {0.12, 0.32, 0.40}, {0.85, 0.92, 0.94},
-              {0.55, 0.95, 1.0},
-              {0.08, 0.14, 0.17}, {0.88, 0.90, 0.89}, {0.10, 0.10, 0.10},
-              {0.15, 0.18, 0.20},
-              {0.08, 0.14, 0.17}, false,
-              {0.78, 0.80, 0.82}, {0.45, 0.48, 0.50}, {0.10, 0.26, 0.33},
-              {0.90, 0.95, 1.0},
-              true,
-              {0.14, 0.30, 0.36}, {0.85, 0.25, 0.18}, {0.90, 0.94, 0.95},
-              {1.0, 0.96, 0.92},
-              {0.55, 0.60, 0.62}};
-    case kRed:
-      return {"Red  -  class-A VCA compressor",
-              {0.58, 0.12, 0.11}, {0.46, 0.08, 0.08},
-              {0.94, 0.91, 0.82}, {0.70, 0.62, 0.55},
-              {0.30, 0.06, 0.06},
-              {0.48, 0.13, 0.12}, {0.66, 0.17, 0.14}, {0.82, 0.78, 0.70},
-              {0.98, 0.95, 0.88},
-              {0.18, 0.05, 0.05}, {0.88, 0.85, 0.72}, {0.55, 0.10, 0.08},
-              {0.14, 0.12, 0.10},
-              {0.18, 0.05, 0.05}, false,
-              {0.80, 0.80, 0.78}, {0.48, 0.48, 0.46}, {0.24, 0.07, 0.07},
-              {0.10, 0.08, 0.07},
-              true,
-              {0.36, 0.09, 0.09}, {0.72, 0.18, 0.13}, {0.86, 0.82, 0.74},
-              {0.99, 0.96, 0.90},
-              {0.55, 0.52, 0.48}};
-    case kMolot:
-      return {"Molot  -  character compressor",
-              {0.31, 0.32, 0.20}, {0.24, 0.25, 0.15},
-              {0.89, 0.87, 0.74}, {0.63, 0.61, 0.49},
-              {0.16, 0.16, 0.12},
-              {0.36, 0.37, 0.25}, {0.20, 0.21, 0.14}, {0.80, 0.79, 0.66},
-              {0.95, 0.93, 0.80},
-              {0.12, 0.09, 0.08}, {0.36, 0.09, 0.08}, {0.15, 0.10, 0.09},
-              {0.85, 0.72, 0.62},
-              {0.36, 0.09, 0.08}, false,
-              {0.16, 0.16, 0.14}, {0.42, 0.42, 0.36}, {0.10, 0.10, 0.08},
-              {0.86, 0.84, 0.70},
-              false,
-              {0.18, 0.18, 0.14}, {0.55, 0.16, 0.12}, {0.80, 0.78, 0.66},
-              {0.95, 0.92, 0.82},
-              {0.35, 0.35, 0.30}};
-    case kClean:
-      return {"Clean  -  digital compressor",
-              {0.19, 0.25, 0.35}, {0.13, 0.17, 0.25},
-              {0.90, 0.91, 0.89}, {0.62, 0.66, 0.70},
-              {0.11, 0.14, 0.20},
-              {0.26, 0.31, 0.40}, {0.16, 0.24, 0.36}, {0.72, 0.78, 0.86},
-              {0.45, 0.75, 1.0},
-              {0.10, 0.13, 0.18}, {0.73, 0.73, 0.70}, {0.12, 0.12, 0.12},
-              {0.25, 0.25, 0.25},
-              {0.10, 0.13, 0.18}, false,
-              {0.76, 0.78, 0.81}, {0.45, 0.48, 0.53}, {0.14, 0.17, 0.22},
-              {0.08, 0.09, 0.11},
-              false,
-              {0.22, 0.27, 0.34}, {0.32, 0.58, 0.88}, {0.86, 0.89, 0.93},
-              {0.98, 0.99, 1.0},
-              {0.55, 0.58, 0.62}};
     case kF670:
       return {"670  -  stereo vari-mu limiter",
               {0.40, 0.39, 0.36}, {0.27, 0.26, 0.24},
@@ -280,18 +155,6 @@ Skin skinFor(int model) {
               true,
               {0.15, 0.15, 0.16}, {0.74, 0.64, 0.42}, {0.84, 0.82, 0.78}, {0.08, 0.07, 0.05},
               {0.42, 0.41, 0.38}};
-    default:
-      return {"VCA  -  stereo bus compressor",
-              {0.18, 0.20, 0.24}, {0.11, 0.12, 0.15},
-              {0.84, 0.87, 0.91}, {0.49, 0.53, 0.58},
-              {0.09, 0.10, 0.12},
-              {0.16, 0.18, 0.21}, {0.24, 0.28, 0.33}, {0.54, 0.58, 0.63}, {0.91, 0.95, 0.99},
-              {0.07, 0.08, 0.09}, {0.06, 0.07, 0.09}, {0.35, 0.72, 1.0}, {0.62, 0.70, 0.78},
-              {0.10, 0.12, 0.14}, false,
-              {0.18, 0.56, 0.88}, {0.07, 0.29, 0.49}, {0.08, 0.09, 0.10}, {0.91, 0.96, 1.0},
-              false,
-              {0.13, 0.15, 0.18}, {0.35, 0.72, 1.0}, {0.04, 0.05, 0.06}, {0.05, 0.10, 0.14},
-              {0.30, 0.34, 0.40}};
   }
 }
 
@@ -301,42 +164,9 @@ std::vector<const char*> sc(const char* const (&labels)[N]) {
   return std::vector<const char*>(labels, labels + N);
 }
 
-const char* const kScaleStep7[] = {"1", "2", "3", "4", "5", "6", "7"};
 const char* const kScaleThreshold[] = {"-40", "-30", "-20", "-10", "0"};
 const char* const kScaleRatioNoAll[] = {"1.5", "2", "3", "4", "6", "8", "12", "20"};
-// The Red only has six ratios; the shared ladder snaps to the nearest.
-const char* const kScaleRatioRed[] = {"1.5", "2", "3", "5", "7", "10"};
-const char* const kScaleDrumType[] = {"Toms", "Kick", "Snare",
-                                      "Room", "OH",   "Par"};
-const char* const kScaleSatType[] = {"Soft", "Tape", "Hard"};
-const char* const kScaleStereo[] = {"Mono", "Dual", "M",
-                                    "S",    "M/S",  "St"};
 const char* const kScaleMakeupVca[] = {"-10", "-5", "0", "+5", "+10"};
-const char* const kScaleAttackVca[] = {"0.1", "0.4", "1.7", "7", "30"};
-const char* const kScaleReleaseVca[] = {"0.1", "0.2", "0.3", "0.6", "1.2"};
-const char* const kScalePr[] = {"0", "20", "40", "60", "80", "100"};
-const char* const kScaleGain[] = {"0", "20", "40", "60", "80", "100"};
-const char* const kScaleInputXp[] = {"0", "10", "20", "30", "40"};
-const char* const kScaleAttackXp[] = {"0.1", "1", "10", "50 ms"};
-const char* const kScaleReleaseXp[] = {"50 ms", "0.3 s", "1 s", "3 s"};
-const char* const kScaleInput76[] = {"0", "12", "24", "36", "48"};
-const char* const kScaleOutput76[] = {"-12", "0", "+12"};
-const char* const kScaleInput18[] = {"-18", "0", "+18"};
-// Clean's input and output trims are wider than the other models'.
-const char* const kScale30[] = {"-30", "0", "+30"};
-// Clean's time constants span a wider range than the VCA's.
-const char* const kScaleAttackClean[] = {"0.1", "0.7", "3", "18", "200"};
-const char* const kScaleReleaseClean[] = {"5 ms", "30", "160", "900", "5 s"};
-// Molot's attack is linear in milliseconds, release linear too.
-const char* const kScaleAttackMolot[] = {"1", "26", "50", "75", "100"};
-const char* const kScaleReleaseMolot[] = {"50 ms", "0.3 s", "0.5 s", "0.8 s",
-                                          "1 s"};
-// Red's attack and release run longer than the VCA's.
-const char* const kScaleAttackRed[] = {"0.3", "1.2", "5", "22", "90"};
-const char* const kScaleReleaseRed[] = {"100 ms", "0.25 s", "0.6 s", "1.6 s",
-                                        "4 s"};
-const char* const kScaleHpfEasy[] = {"AUTO", "40", "90", "190", "400"};
-const char* const kScaleDistortion[] = {"OFF", "DIST 2", "DIST 3", "CLIP"};
 const char* const kScaleHpf[] = {"OFF", "40", "90", "190", "400"};
 const char* const kScaleMix[] = {"DRY", "", "", "", "COMP"};
 const char* const kScaleLimit[] = {"-24", "-18", "-12", "-6", "0"};
@@ -353,7 +183,7 @@ const char* const kScaleDsRelease[] = {"50 ms", "0.2", "0.5", "1", "2 s"};
 const char* const kScaleLink[] = {"DUAL", "", "", "", "LINKED"};
 const char* const kScaleBias[] = {"LOW", "25", "50", "75", "HIGH"};
 const char* const kScaleStaRecovery[] = {"0.25 s", "0.5", "1.1", "2.1", "4 s"};
-const char* const kScale436Recovery[] = {"0.15 s", "0.3", "0.7", "1.5", "3 s"};
+const char* const kScale436Recovery[] = {"0.15 s", "0.7", "1.5", "2.2", "3 s"};
 
 const char* const kMeterLabelsGr[] = {"0", "2", "4", "6", "8", "10", "12", "14", "16", "18", "20"};
 const char* const kMeterLabelsVu[] = {"-20", "-10", "-7", "-5", "-3", "-1", "0", "+1", "+2", "+3"};
@@ -496,27 +326,16 @@ Rgb mix(Rgb a, Rgb b, double t) {
 }
 
 // Models that have a Side Chain page.
-bool hasSideChain(int model) {
-  return model == kXpress || model == kVca || model == kClean ||
-         model == kMolot || model == kRed || model == kEasy ||
-         model == kN2254;
-}
+bool hasSideChain(int model) { return model == kN2254; }
 
-bool isLimiter76(int model) {
-  return model == kBlue76 || model == kBlack76;
-}
-
-// Meter modes are stored as 0 GR, 1 +8, 2 +4, 3 Graph, 4 Off.  The optical
-// and diode units only offer GR, Graph, and Off, so other modes fall back to GR.
-int meterModeFor(const Shared& shared, int model) {
-  int mode = static_cast<int>(shared.get(P_METER) + 0.5);
-  if (!isLimiter76(model)) {
-    if (mode == 3 || mode == 4 || mode == 5) {
-      return mode;
-    }
-    return 0;
+// Meter modes are stored as 0 GR, 1 +8, 2 +4, 3 Graph, 4 Off, 5 Curve.  The
+// EXTRA models only offer GR, Graph, Curve and Off; other modes fall back to GR.
+int meterModeFor(const Shared& shared) {
+  const int mode = static_cast<int>(shared.get(P_METER) + 0.5);
+  if (mode == 3 || mode == 4 || mode == 5) {
+    return mode;
   }
-  return mode;
+  return 0;
 }
 
 } // namespace
@@ -633,59 +452,40 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
   // Labels are indexed by model value; display order is separate so the tab
   // strip can lead with Clean without renumbering the model parameter (which
   // would silently repoint every saved session and preset).
-  static const char* kTabNames[19] = {
-      "76Blue", "76Black", "2A",   "3A",    "Xpress", "VCA",  "Clean", "Molot",
-      "Red",    "Easy",    "670",  "160",   "Twin 78", "2254", "STA",  "436",
-      "864",    "Mini",    "DS1"};
-  // Two rows: the ten Comp Suite models on top, the nine EXTRA models below.
-  static const int kTabOrder[19] = {6, 9, 0, 1, 2, 3, 4, 5, 7, 8,
-                                    10, 11, 12, 13, 14, 15, 16, 17, 18};
+  static const char* kTabNames[9] = {"670",  "160", "Twin 78", "2254", "STA",
+                                     "436",  "864", "Mini",    "DS1"};
   static_assert(sizeof(kTabNames) / sizeof(kTabNames[0]) ==
                     static_cast<size_t>(comp::Model::Count),
                 "tab names must cover every model");
-  static_assert(sizeof(kTabOrder) / sizeof(kTabOrder[0]) ==
-                    static_cast<size_t>(comp::Model::Count),
-                "tab order must cover every model");
   const int tabCount = static_cast<int>(comp::Model::Count);
-  constexpr int kTopRow = 10;
-  for (int row = 0; row < 2; ++row) {
-    const int first = row == 0 ? 0 : kTopRow;
-    const int count = row == 0 ? kTopRow : tabCount - kTopRow;
-    const double tabW = (980.0 - (count - 1) * 6.0) / count;
-    for (int i = 0; i < count; ++i) {
-      const int modelValue = kTabOrder[first + i];
-      Widget t{};
-      t.kind = Kind::ModelTab;
-      t.param = P_MODEL;
-      t.value = modelValue;
-      t.x = 30 + i * (tabW + 6.0);
-      t.y = 66 + row * 22;
-      t.w = tabW;
-      t.h = 19;
-      t.label = kTabNames[modelValue];
-      widgets_.push_back(t);
-    }
+  const double tabW = (980.0 - (tabCount - 1) * 8.0) / tabCount;
+  for (int i = 0; i < tabCount; ++i) {
+    Widget t{};
+    t.kind = Kind::ModelTab;
+    t.param = P_MODEL;
+    t.value = i;
+    t.x = 30 + i * (tabW + 8.0);
+    t.y = 70;
+    t.w = tabW;
+    t.h = 40;
+    t.label = kTabNames[i];
+    widgets_.push_back(t);
   }
 
   // Meter mode selector, inside the top-left of the meter window.
   {
-    static const char* kSeg76[] = {"GR", "+8", "+4", "GRAPH", "CURVE", "OFF"};
-    static const int kVal76[] = {0, 1, 2, 3, 5, 4};
-    static const char* kSegOther[] = {"GR", "GRAPH", "CURVE", "OFF"};
-    static const int kValOther[] = {0, 3, 5, 4};
-    const bool full = isLimiter76(model);
-    const int count = full ? 6 : 4;
-    const double segW = full ? 56.0 : 90.0;
-    for (int i = 0; i < count; ++i) {
+    static const char* kSeg[] = {"GR", "GRAPH", "CURVE", "OFF"};
+    static const int kVal[] = {0, 3, 5, 4};
+    for (int i = 0; i < 4; ++i) {
       Widget s{};
       s.kind = Kind::MeterSegment;
       s.param = P_METER;
-      s.value = full ? kVal76[i] : kValOther[i];
-      s.x = 182 + i * segW;
+      s.value = kVal[i];
+      s.x = 182 + i * 90.0;
       s.y = 142;
-      s.w = segW;
+      s.w = 90.0;
       s.h = 20;
-      s.label = full ? kSeg76[i] : kSegOther[i];
+      s.label = kSeg[i];
       widgets_.push_back(s);
     }
   }
@@ -736,85 +536,9 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
     widgets_.push_back(t);
   };
 
-  // Logic-style slots: threshold (240,410), ratio (400,410), makeup (560,410),
-  // attack (320,510), release (480,510), input (96,520), output (930,500),
-  // side-chain/distortion knob (890,260), mix (830,500).
+  // Logic-style slots: main controls around the centre, input lower left,
+  // mix and output on the right.
   switch (model) {
-    case kBlue76:
-    case kBlack76: {
-      knob(P_INPUT, 140, 520, 28, "INPUT", sc(kScaleInput76), true);
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleStep7));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleStep7));
-      // Ratio bank: 20, 12, 8, 4 and ALL, top to bottom.
-      button(P_RATIO, 378, 352, 44, 26, 7.0, "20");
-      button(P_RATIO, 378, 382, 44, 26, 6.0, "12");
-      button(P_RATIO, 378, 412, 44, 26, 5.0, "8");
-      button(P_RATIO, 378, 442, 44, 26, 3.0, "4");
-      button(P_RATIO, 378, 472, 44, 26, 8.0, "ALL");
-      knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleMakeupVca));
-      knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-      knob(P_OUTPUT, 912, 500, 32, "OUTPUT", sc(kScaleOutput76));
-      break;
-    }
-    case kOpto2A: {
-      knob(P_THRESHOLD, 240, 446, 40, "PEAK REDUCTION", sc(kScalePr));
-      toggle(P_RATIO, 400, 430, 8.0, "LIMIT", "COMP");
-      knob(P_MAKEUP, 560, 446, 34, "GAIN", sc(kScaleGain));
-      knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-      toggle(P_OUTPUT, 930, 470, 0.0, "+6", "0");
-      break;
-    }
-    case kOpto3A: {
-      knob(P_THRESHOLD, 240, 446, 40, "PEAK REDUCTION", sc(kScalePr));
-      knob(P_MAKEUP, 560, 446, 34, "GAIN", sc(kScaleGain));
-      knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-      break;
-    }
-    case kXpress: {
-      knob(P_INPUT, 140, 520, 28, "INPUT", sc(kScaleInputXp), true);
-      static const char* kRatioText[] = {"1:1", "2:1", "3:1", "4:1",
-                                         "6:1", "10:1", "20:1", "MAX"};
-      for (int i = 0; i < 8; ++i) {
-        const int col = i % 3;
-        const int row = i / 3;
-        button(P_RATIO, 336 + col * 54, 366 + row * 26, 50, 22,
-               static_cast<double>(i), kRatioText[i]);
-      }
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleAttackXp));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleReleaseXp));
-      if (state.rightPage == 0) {
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpf));
-      } else {
-        // Distortion as four buttons: a stepped knob hid the current mode,
-        // and the labels around a knob did not fit.
-        button(P_DISTORTION, 826, 374, 60, 22, 0.0, "OFF");
-        button(P_DISTORTION, 890, 374, 60, 22, 1.0, "DIST 2");
-        button(P_DISTORTION, 826, 400, 60, 22, 2.0, "DIST 3");
-        button(P_DISTORTION, 890, 400, 60, 22, 3.0, "CLIP");
-        knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-        knob(P_OUTPUT, 912, 500, 27, "OUTPUT", sc(kScaleOutputGeneric));
-      }
-      break;
-    }
-    case kEasy: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
-      knob(P_BEEF, 400, 424, 30, "BEEF", {});
-      knob(P_AIR, 560, 424, 30, "AIR", {});
-      knob(P_SAT_DRIVE, 700, 424, 30, "SATURATION", {});
-      knob(P_DRUM_TYPE, 800, 420, 24, "DRUM TYPE", sc(kScaleDrumType), false,
-           0, 1.66);
-      knob(P_SAT_TYPE, 620, 552, 26, "SAT TYPE", sc(kScaleSatType));
-      knob(P_INPUT, 140, 520, 26, "INPUT", sc(kScaleInput18), true);
-      knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-      knob(P_OUTPUT, 912, 500, 27, "OUTPUT", sc(kScaleOutputGeneric));
-      toggle(P_EASY_MODE, 320, 515, 1.0, "LIFT", "SQUISH");
-      toggle(P_EASY_CHAR, 480, 515, 1.0, "EXTREME", "NORMAL");
-      if (state.rightPage == 0) {
-        // Auto follows the Drum Type high-pass; moving it overrides it.
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpfEasy));
-      }
-      break;
-    }
     case kF670: {
       knob(P_INPUT, 140, 520, 26, "INPUT", {}, true);
       knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
@@ -886,7 +610,7 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
       knob(P_OUTPUT, 912, 500, 28, "OUTPUT", sc(kScaleOutputGeneric));
       break;
     }
-    case kDs1: {
+    default: {  // kDs1
       knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
       knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioNoAll));
       toggle(P_VCA_AUTO, 700, 396, 1.0, "AUTO", "MAN");
@@ -896,83 +620,11 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
       knob(P_OUTPUT, 912, 500, 28, "OUTPUT", sc(kScaleOutputGeneric));
       break;
     }
-    case kRed: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
-      knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioRed), false, 6);
-      knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleMakeupVca));
-      knob(P_KNEE, 700, 424, 26, "KNEE", {});
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleAttackRed));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleReleaseRed));
-      knob(P_INPUT, 140, 520, 26, "INPUT GAIN", sc(kScaleInput18), true);
-      knob(P_OUTPUT, 912, 500, 27, "OUTPUT", sc(kScaleOutputGeneric));
-      toggle(P_VCA_AUTO, 700, 520, 1.0, "AUTO", "MAN");
-      if (state.rightPage == 0) {
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpf));
-      }
-      break;
-    }
-    case kMolot: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
-      knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioNoAll));
-      knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleOutputGeneric));
-      knob(P_KNEE, 700, 424, 26, "KNEE", {});
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleAttackMolot));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleReleaseMolot));
-      knob(P_INPUT, 140, 520, 26, "INPUT", sc(kScaleOutputGeneric), true);
-      knob(P_SAT_DRIVE, 700, 520, 24, "SAT DRIVE", {});
-      knob(P_MIX, 796, 508, 25, "DRY / WET", sc(kScaleMix), true);
-      if (state.rightPage == 0) {
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpf));
-      } else {
-        toggle(P_DISTORTION, 830, 380, 1.0, "SAT", "OFF");
-        toggle(P_ATTACK_MODE, 888, 380, 1.0, "SIGMA", "ALPHA");
-        knob(P_STEREO_MODE, 888, 530, 22, "STEREO", sc(kScaleStereo), false,
-             0, 1.60);
-      }
-      break;
-    }
-    case kClean: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
-      knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioNoAll));
-      knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleMakeupVca));
-      knob(P_KNEE, 700, 424, 26, "KNEE", {});
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleAttackClean));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleReleaseClean));
-      knob(P_INPUT, 140, 520, 26, "INPUT", sc(kScale30), true);
-      if (state.rightPage == 0) {
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpf));
-      } else {
-        button(P_DISTORTION, 826, 374, 60, 22, 0.0, "OFF");
-        button(P_DISTORTION, 890, 374, 60, 22, 1.0, "SOFT");
-        button(P_DISTORTION, 826, 400, 60, 22, 2.0, "HARD");
-        button(P_DISTORTION, 890, 400, 60, 22, 3.0, "CLIP");
-        knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
-        knob(P_OUTPUT, 912, 500, 27, "OUTPUT", sc(kScale30));
-      }
-      break;
-    }
-    default: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
-      knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioNoAll));
-      knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleMakeupVca));
-      knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScaleAttackVca));
-      knob(P_RELEASE, 480, 552, 30, "RELEASE", sc(kScaleReleaseVca));
-      knob(P_VCA_LINK, 700, 424, 28, "LINK", {});
-      // High enough that both labels stay on the faceplate (it ends at 604).
-      toggle(P_VCA_AUTO, 600, 520, 1.0, "AUTO", "MAN");
-      if (state.rightPage == 0) {
-        knob(P_SC_HPF, 888, 260, 34, "SIDE CHAIN HPF", sc(kScaleHpf));
-      } else {
-        knob(P_MIX, 796, 508, 25, "BLEND", sc(kScaleMix), true);
-      }
-      break;
-    }
   }
 
   // Global mid/side mode, on the Output page where there is room below the
   // limiter.  The side-chain page keeps that column for the SC HPF.
-  if (model != kMolot &&
-      !(hasSideChain(model) && state.rightPage == 0)) {
+  if (!(hasSideChain(model) && state.rightPage == 0)) {
     Widget ms{};
     ms.kind = Kind::Cycle;
     ms.param = P_MS_MODE;
@@ -1118,22 +770,6 @@ bool Panel::pointerDown(Shared& shared, PanelState& state, double x, double y,
         state.presetDirty = true;
         return true;
       case Kind::ModelTab: {
-        const int oldModel = static_cast<int>(shared.get(P_MODEL) + 0.5);
-        const int nextModel = static_cast<int>(w.value);
-        // Molot's own Stereo knob mirrors the global M/S mode while flipping
-        // models.  Mono and Dual have no global equivalent, so leaving Molot
-        // in one of those falls back to Stereo.
-        if (nextModel == kMolot && oldModel != kMolot) {
-          static const int kToMolot[4] = {5, 4, 2, 3};
-          const int ms = std::clamp(
-              static_cast<int>(shared.get(P_MS_MODE) + 0.5), 0, 3);
-          shared.set(P_STEREO_MODE, kToMolot[ms]);
-        } else if (oldModel == kMolot && nextModel != kMolot) {
-          const int sm = std::clamp(
-              static_cast<int>(shared.get(P_STEREO_MODE) + 0.5), 0, 5);
-          const int ms = sm == 4 ? 1 : (sm == 2 ? 2 : (sm == 3 ? 3 : 0));
-          shared.set(P_MS_MODE, ms);
-        }
         shared.set(P_MODEL, w.value);
         state.presetDirty = true;
         return true;
@@ -1241,7 +877,7 @@ bool Panel::wheel(Shared& shared, PanelState& state, double x, double y, double 
 
 void Panel::tick(const Shared& shared, PanelState& state) const {
   const int model = static_cast<int>(shared.get(P_MODEL) + 0.5);
-  const int mode = meterModeFor(shared, model);
+  const int mode = meterModeFor(shared);
   const float gr = shared.grDb.load(std::memory_order_relaxed);
   const float vu = shared.outVuDb.load(std::memory_order_relaxed);
 
@@ -1397,9 +1033,8 @@ void Panel::drawPresetList(cairo_t* cr, const Shared& shared,
            i == state.presetIndex ? 1.0 : 0.88,
            i == state.presetIndex ? 1.0 : 0.90);
       // Which unit this preset uses, so the list reads at a glance.
-      static const char* kModelShort[19] = {
-          "76B", "76K", "2A",  "3A",  "XP",  "VCA", "CLN", "MOL", "RED", "EZY",
-          "670", "160", "78",  "2254", "STA", "436", "864", "MIN", "DS1"};
+      static const char* kModelShort[9] = {"670", "160", "78",   "2254", "STA",
+                                           "436", "864", "MIN", "DS1"};
       if (i >= kPresetCount) {
         text(cr, "USR", kPresetX + kPresetW - 16, y + 15, 10.5, 2, 0.56, 0.60,
              0.66);
@@ -1962,14 +1597,12 @@ void Panel::drawBody(cairo_t* cr, int model) const {
 
   // Horizontal brushed-metal striations on metal faceplates (76Blue, Red, Easy,
   // VCA, Clean), plus the grain tile over every unit.
-  if (model == kBlue76 || model == kRed || model == kEasy || model == kVca ||
-      model == kClean || model == kTwin78 || model == kMini ||
-      model == kF864 || model == kSta) {
+  if (model == kTwin78 || model == kMini || model == kF864) {
     cairo_save(cr);
     roundRect(cr, 17, 123, 1006, 480, 5);
     cairo_clip(cr);
     cairo_set_line_width(cr, 1.0);
-    const double alpha = (model == kRed || model == kEasy) ? 0.035 : 0.024;
+    const double alpha = 0.024;
     for (int y = 124; y < 602; y += 2) {
       const bool light = ((y * 7) & 3) == 0;
       cairo_set_source_rgba(cr, light ? 1.0 : 0.0, light ? 1.0 : 0.0,
@@ -2033,7 +1666,7 @@ void Panel::drawBody(cairo_t* cr, int model) const {
     // Right-column divider, on every model for consistency.  Stop above the
     // DRY/WET knob and shorten it on Easy so it clears the Drum Type scale.
     const double gx = 780.0;
-    const double endY = model == kEasy ? 348.0 : 448.0;
+    const double endY = 448.0;
     cairo_set_line_width(cr, 1.0);
     cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.26);
     cairo_move_to(cr, gx - 0.5, 136.0);
@@ -2042,18 +1675,6 @@ void Panel::drawBody(cairo_t* cr, int model) const {
     cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.10);
     cairo_move_to(cr, gx + 0.5, 136.0);
     cairo_line_to(cr, gx + 0.5, endY);
-    cairo_stroke(cr);
-  }
-
-  // Model-specific faceplate details from the hardware references.
-  if (model == kOpto2A) {
-    // Teletronix-style red double pinstripe across the upper left.
-    cairo_set_source_rgba(cr, 0.72, 0.14, 0.14, 0.75);
-    cairo_set_line_width(cr, 1.4);
-    cairo_move_to(cr, 96, 170);
-    cairo_line_to(cr, 158, 170);
-    cairo_move_to(cr, 96, 174);
-    cairo_line_to(cr, 158, 174);
     cairo_stroke(cr);
   }
 
@@ -2117,121 +1738,68 @@ void Panel::drawBody(cairo_t* cr, int model) const {
 double curveTransferDb(int model, double inDb, const Shared& shared) {
   double threshold = -40.0 + 40.0 * shared.get(P_THRESHOLD);
   double knee = 18.0 * shared.get(P_KNEE);
-  static const double kRatios[9] = {1.5, 2.0, 3.0, 4.0, 6.0,
+  static const double kLadder[9] = {1.5, 2.0, 3.0, 4.0, 6.0,
                                     8.0, 12.0, 20.0, 20.0};
-  const int step = std::clamp(
-      static_cast<int>(std::lround(shared.get(P_RATIO))), 0, 8);
-  double ratio = kRatios[step];
+  const double ratioParam = shared.get(P_RATIO);
+  const int step = std::clamp(static_cast<int>(std::lround(ratioParam)), 0, 8);
+  double ratio = kLadder[step];
   double slope = 1.0 - 1.0 / std::max(ratio, 1.0);
+  const double inputGainDb =
+      -18.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
   switch (model) {
-    case kBlue76:
-    case kBlack76: {
-      // Feed-forward detector and (ratio-1)/ratio slope, as in the model.
-      // The model's threshold is fixed post-input-gain; refer it back to the
-      // raw input axis the graph uses.
-      const double inputGainDb =
-          -80.0 + 103.0 * std::sqrt(shared.get(P_INPUT));
-      threshold = -28.0 - inputGainDb;
-      knee = model == kBlue76 ? 1.0 : 2.5;
-      slope = 1.0 - 1.0 / std::max(ratio, 1.0);
-      if (step >= 8) {
-        slope *= 1.35;  // All In's over-compression factor
-      }
-      break;
-    }
-    case kOpto2A:
-    case kOpto3A:
-      threshold = -2.0 - 34.0 * shared.get(P_THRESHOLD);
-      knee = 6.0;
-      break;
-    case kXpress:
-      threshold = -20.0;
-      knee = 2.0;
-      break;
-    case kEasy: {
-      const bool squish = shared.get(P_EASY_MODE) < 0.5;
-      ratio = squish ? 8.0 : 2.5;
-      knee = squish ? 3.0 : 9.0;
-      slope = 1.0 - 1.0 / ratio;
-      break;
-    }
-    case kRed: {
-      // Red's ratio control has six positions, and its knee tops out at 12 dB.
-      static const double kRedRatios[6] = {1.5, 2.0, 3.0, 5.0, 7.0, 10.0};
-      ratio = kRedRatios[std::clamp(step, 0, 5)];
-      slope = 1.0 - 1.0 / ratio;
-      knee = 12.0 * shared.get(P_KNEE);
-      break;
-    }
     case kF670:
       threshold = -24.0 + 24.0 * shared.get(P_THRESHOLD);
       ratio = 3.0;
-      knee = 12.0;
       slope = 1.0 - 1.0 / ratio;
+      knee = 12.0;
       break;
     case kD160:
       threshold = -40.0 + 40.0 * shared.get(P_THRESHOLD);
-      ratio = std::pow(20.0, std::clamp(shared.get(P_RATIO) / 8.0, 0.0, 1.0));
+      ratio = std::pow(20.0, std::clamp(ratioParam / 8.0, 0.0, 1.0));
       slope = 1.0 - 1.0 / ratio;
       knee = 12.0 * shared.get(P_KNEE);
       break;
-    case kTwin78: {
-      const double inputGainDb =
-          -12.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
+    case kTwin78:
       threshold = -12.0 - inputGainDb;
       slope = 1.0 - 1.0 / std::max(ratio, 1.0);
       knee = 2.0;
       break;
-    }
     case kN2254:
       threshold = -40.0 + 34.0 * shared.get(P_THRESHOLD);
       slope = 1.0 - 1.0 / std::max(ratio, 1.0);
       knee = 3.0;
       break;
-    case kSta: {
-      const double inputGainDb =
-          -18.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
+    case kSta:
       threshold = -14.0 - inputGainDb;
       ratio = 2.5;
       slope = 1.0 - 1.0 / ratio;
       knee = 12.0;
       break;
-    }
     case kA436: {
-      const double inputGainDb =
-          -18.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
-      const bool limit = shared.get(P_RATIO) >= 0.5;
+      const bool limit = ratioParam >= 0.5;
       threshold = -16.0 - inputGainDb;
       ratio = limit ? 12.0 : 3.0;
       slope = 1.0 - 1.0 / ratio;
       knee = limit ? 4.0 : 10.0;
       break;
     }
-    case kF864: {
-      const double inputGainDb =
-          -18.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
+    case kF864:
       threshold = -24.0 + 16.0 * std::clamp(shared.get(P_KNEE), 0.0, 1.0) -
                   inputGainDb;
       ratio = 8.0;
       slope = 1.0 - 1.0 / ratio;
       knee = 6.0;
       break;
-    }
-    case kMini: {
-      const double inputGainDb =
-          -18.0 + 36.0 * std::clamp(shared.get(P_INPUT), 0.0, 1.0);
+    case kMini:
       threshold = -16.0 - inputGainDb;
       ratio = 12.0;
       slope = 1.0 - 1.0 / ratio;
       knee = 6.0;
       break;
-    }
-    case kDs1:
+    default:  // kDs1
       threshold = -40.0 + 40.0 * shared.get(P_THRESHOLD);
       slope = 1.0 - 1.0 / std::max(ratio, 1.0);
       knee = 4.0;
-      break;
-    default:
       break;
   }
   const double over = inDb - threshold;
@@ -2248,7 +1816,7 @@ double curveTransferDb(int model, double inDb, const Shared& shared) {
 void Panel::drawMeter(cairo_t* cr, const Shared& shared, const PanelState& state,
                       int model) const {
   const Skin skin = skinFor(model);
-  const int mode = meterModeFor(shared, model);
+  const int mode = meterModeFor(shared);
   const double fx = 182, fy = 172, fw = 546, fh = 160;
 
   roundRect(cr, fx, fy, fw, fh, 3);
@@ -2623,12 +2191,7 @@ void Panel::drawWidget(cairo_t* cr, const Widget& w, const Shared& shared,
       cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.65);
       cairo_fill(cr);
 
-      // Logic reference uses an amber/gold lit state for Side Chain | Output.
-      const Rgb activeCol =
-          (model == kRed || model == kBlue76 || model == kBlack76)
-              ? Rgb{0.84, 0.58, 0.14}
-              : skin.tabOn;
-      const Rgb base = selected ? activeCol : skin.tabOff;
+      const Rgb base = selected ? skin.tabOn : skin.tabOff;
       cairo_pattern_t* pp = cairo_pattern_create_linear(0, w.y, 0, w.y + w.h);
       const Rgb top = mix(base, {1, 1, 1}, selected ? 0.16 : 0.08);
       const Rgb bot = mix(base, {0, 0, 0}, 0.18);
@@ -2644,11 +2207,7 @@ void Panel::drawWidget(cairo_t* cr, const Widget& w, const Shared& shared,
       roundRect(cr, w.x + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0, 2.5);
       cairo_stroke(cr);
 
-      const Rgb tc =
-          selected ? ((model == kRed || model == kBlue76 || model == kBlack76)
-                          ? Rgb{0.08, 0.06, 0.02}
-                          : skin.tabTextOn)
-                   : skin.tabTextOff;
+      const Rgb tc = selected ? skin.tabTextOn : skin.tabTextOff;
       text(cr, w.label, w.x + w.w * 0.5, w.y + w.h * 0.5 + 4, 11, 1, tc.r, tc.g,
            tc.b);
       break;
@@ -2710,48 +2269,6 @@ void Panel::drawWidget(cairo_t* cr, const Widget& w, const Shared& shared,
 void Panel::drawPill(cairo_t* cr, const Widget& w, bool on, int model) const {
   const Skin skin = skinFor(model);
 
-  // Logic / Focusrite Red style illuminated push-button for LIMITER on Red and
-  // Clean.
-  if (w.param == P_LIMITER_ON && (model == kRed || model == kClean)) {
-    roundRect(cr, w.x - 1.0, w.y - 1.0, w.w + 2.0, w.h + 2.0, 6.0);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.55);
-    cairo_fill(cr);
-    cairo_pattern_t* pat = cairo_pattern_create_linear(0, w.y, 0, w.y + w.h);
-    const Rgb base =
-        on ? (model == kRed ? Rgb{0.92, 0.22, 0.16} : Rgb{0.28, 0.62, 0.96})
-           : skin.btnOff;
-    const Rgb hi = mix(base, {1, 1, 1}, on ? 0.22 : 0.08);
-    const Rgb lo = mix(base, {0, 0, 0}, 0.22);
-    cairo_pattern_add_color_stop_rgb(pat, 0.0, hi.r, hi.g, hi.b);
-    cairo_pattern_add_color_stop_rgb(pat, 1.0, lo.r, lo.g, lo.b);
-    roundRect(cr, w.x, w.y, w.w, w.h, 5.0);
-    cairo_set_source(cr, pat);
-    cairo_fill(cr);
-    cairo_pattern_destroy(pat);
-
-    // Small status jewel LED on the left of the button.
-    const double lx = w.x + 12.0;
-    const double ly = w.y + w.h * 0.5;
-    if (on) {
-      cairo_set_source_rgba(cr, 1.0, 0.45, 0.30, 0.35);
-      cairo_arc(cr, lx, ly, 6.0, 0, 2 * kPi);
-      cairo_fill(cr);
-    }
-    cairo_set_source_rgb(cr, on ? 1.0 : 0.25, on ? 0.85 : 0.12,
-                         on ? 0.55 : 0.12);
-    cairo_arc(cr, lx, ly, 3.2, 0, 2 * kPi);
-    cairo_fill(cr);
-
-    cairo_set_line_width(cr, 1.0);
-    setRgb(cr, {1.0, 1.0, 1.0}, on ? 0.38 : 0.14);
-    roundRect(cr, w.x + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0, 4.5);
-    cairo_stroke(cr);
-    const Rgb tc = on ? Rgb{1.0, 0.98, 0.94} : skin.btnText;
-    text(cr, w.label, w.x + w.w * 0.5 + 5.0, w.y + w.h * 0.5 + 3.5, 10, 1,
-         tc.r, tc.g, tc.b);
-    return;
-  }
-
   roundRect(cr, w.x - 1.0, w.y - 1.0, w.w + 2.0, w.h + 2.0, 6.0);
   cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.48);
   cairo_fill(cr);
@@ -2772,11 +2289,7 @@ void Panel::drawPill(cairo_t* cr, const Widget& w, bool on, int model) const {
   roundRect(cr, w.x + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0, 4.5);
   cairo_stroke(cr);
 
-  Rgb tc = on ? skin.btnTextOn : skin.btnText;
-  if (model == kOpto2A &&
-      (w.param == P_LIMITER_ON || w.param == P_MS_MODE)) {
-    tc = on ? Rgb{0.78, 0.12, 0.08} : Rgb{0.95, 0.94, 0.90};
-  }
+  const Rgb tc = on ? skin.btnTextOn : skin.btnText;
   text(cr, w.label, w.x + w.w * 0.5, w.y + w.h * 0.5 + 3.5, 10, 1, tc.r,
        tc.g, tc.b);
 }
@@ -2796,14 +2309,12 @@ void Panel::drawKnob(cairo_t* cr, const Widget& w, double value, int model) cons
       clamp01(span > 0.0 ? (std::min(value, vmax) - spec.min) / span : 0.0);
   const double a = knobAngle(frac);
 
-  // Ticks: Molot uses a denser military dial ring; other models use 11 ticks
-  // with slightly bolder endpoints and center mark.
-  const int tickCount = (model == kMolot) ? 20 : 10;
+  // Ticks around the knob.
+  const int tickCount = 10;
   for (int i = 0; i <= tickCount; ++i) {
     const double tf = static_cast<double>(i) / tickCount;
     const double ta = knobAngle(tf);
-    const bool major = (i == 0 || i == tickCount || i * 2 == tickCount ||
-                        (model == kMolot && (i % 4) == 0));
+    const bool major = (i == 0 || i == tickCount || i * 2 == tickCount);
     setRgb(cr, major ? skin.legend : skin.legendDim, major ? 0.78 : 0.50);
     cairo_set_line_width(cr, major ? 1.4 : 1.0);
     const double r0 = r * 1.09;
@@ -2842,497 +2353,74 @@ void Panel::drawKnob(cairo_t* cr, const Widget& w, double value, int model) cons
   cairo_arc(cr, cx + 0.8, cy + 2.0, r * 1.03, 0, 2 * kPi);
   cairo_fill(cr);
 
-  // Per-model authentic knob geometry from the hardware references.
-  if (model == kOpto2A) {
-    // Teletronix LA-2A: scalloped black bakelite skirt + moulded tapered
-    // pointer wing across the centre with a crisp white ridge line.
-    cairo_pattern_t* base =
-        cairo_pattern_create_radial(cx - r * 0.25, cy - r * 0.30, r * 0.08, cx,
-                                    cy, r * 1.05);
-    cairo_pattern_add_color_stop_rgb(base, 0.0, 0.24, 0.24, 0.25);
-    cairo_pattern_add_color_stop_rgb(base, 0.65, 0.07, 0.07, 0.08);
-    cairo_pattern_add_color_stop_rgb(base, 1.0, 0.02, 0.02, 0.02);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, base);
-    cairo_fill(cr);
-    cairo_pattern_destroy(base);
+  // Skirt: the outer knurled (or smooth) ring.
+  const Rgb skirtHi = mix(skin.knobSkirt, {1, 1, 1}, 0.24);
+  const Rgb skirtLo = mix(skin.knobSkirt, {0, 0, 0}, 0.40);
+  cairo_pattern_t* sk = cairo_pattern_create_radial(
+      cx - r * 0.30, cy - r * 0.34, r * 0.10, cx, cy, r * 1.06);
+  cairo_pattern_add_color_stop_rgb(sk, 0.0, skirtHi.r, skirtHi.g, skirtHi.b);
+  cairo_pattern_add_color_stop_rgb(sk, 0.70, skin.knobSkirt.r,
+                                   skin.knobSkirt.g, skin.knobSkirt.b);
+  cairo_pattern_add_color_stop_rgb(sk, 1.0, skirtLo.r, skirtLo.g, skirtLo.b);
+  cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
+  cairo_set_source(cr, sk);
+  cairo_fill(cr);
+  cairo_pattern_destroy(sk);
 
-    // Scalloped grip notches around the bakelite skirt.
-    for (int k = 0; k < 12; ++k) {
-      const double ka = a + k * (2.0 * kPi / 12.0);
-      const double sx = cx + std::cos(ka) * (r * 0.90);
-      const double sy = cy + std::sin(ka) * (r * 0.90);
+  if (skin.knurled) {
+    for (int k = 0; k < 24; ++k) {
+      const double ka = k * (2.0 * kPi / 24.0);
       cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.10);
-      cairo_arc(cr, sx, sy, r * 0.11, 0, 2 * kPi);
-      cairo_stroke(cr);
-    }
-
-    // Inner silver collar ring.
-    cairo_set_source_rgba(cr, 0.78, 0.79, 0.76, 0.65);
-    cairo_set_line_width(cr, 1.2);
-    cairo_arc(cr, cx, cy, r * 0.62, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Tapered bakelite pointer wing.
-    cairo_save(cr);
-    cairo_translate(cr, cx, cy);
-    cairo_rotate(cr, a);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.40);
-    cairo_move_to(cr, r * 0.94, 1.5);
-    cairo_line_to(cr, -r * 0.56, -r * 0.28 + 1.5);
-    cairo_line_to(cr, -r * 0.56, r * 0.28 + 1.5);
-    cairo_close_path(cr);
-    cairo_fill(cr);
-
-    cairo_pattern_t* wing =
-        cairo_pattern_create_linear(0, -r * 0.30, 0, r * 0.30);
-    cairo_pattern_add_color_stop_rgb(wing, 0.0, 0.28, 0.28, 0.29);
-    cairo_pattern_add_color_stop_rgb(wing, 0.48, 0.11, 0.11, 0.12);
-    cairo_pattern_add_color_stop_rgb(wing, 0.52, 0.04, 0.04, 0.04);
-    cairo_pattern_add_color_stop_rgb(wing, 1.0, 0.16, 0.16, 0.17);
-    cairo_move_to(cr, r * 0.94, -r * 0.07);
-    cairo_line_to(cr, r * 0.94, r * 0.07);
-    cairo_line_to(cr, -r * 0.52, r * 0.28);
-    cairo_line_to(cr, -r * 0.60, r * 0.16);
-    cairo_line_to(cr, -r * 0.60, -r * 0.16);
-    cairo_line_to(cr, -r * 0.52, -r * 0.28);
-    cairo_close_path(cr);
-    cairo_set_source(cr, wing);
-    cairo_fill_preserve(cr);
-    cairo_pattern_destroy(wing);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.85);
-    cairo_set_line_width(cr, 1.0);
-    cairo_stroke(cr);
-
-    // White engraved center pointer line.
-    cairo_set_source_rgb(cr, 0.96, 0.95, 0.90);
-    cairo_set_line_width(cr, 2.0);
-    cairo_move_to(cr, -r * 0.10, 0.0);
-    cairo_line_to(cr, r * 0.90, 0.0);
-    cairo_stroke(cr);
-    cairo_restore(cr);
-  } else if (model == kBlue76 || model == kBlack76 || model == kOpto3A) {
-    // 1176 & LA-3A: wide glossy black fluted skirt with radial ribs, smaller
-    // spun-silver aluminum center cap (~0.56r), and a white pointer line on
-    // the black skirt.
-    cairo_pattern_t* skirt =
-        cairo_pattern_create_radial(cx - r * 0.28, cy - r * 0.32, r * 0.1, cx,
-                                    cy, r * 1.08);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.0, 0.26, 0.27, 0.28);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.65, 0.07, 0.07, 0.08);
-    cairo_pattern_add_color_stop_rgb(skirt, 1.0, 0.02, 0.02, 0.02);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, skirt);
-    cairo_fill(cr);
-    cairo_pattern_destroy(skirt);
-
-    // Radial fluted ribs around the black skirt.
-    for (int k = 0; k < 18; ++k) {
-      const double ka = a + k * (2.0 * kPi / 18.0);
-      cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.11);
-      cairo_set_line_width(cr, 1.2);
-      cairo_move_to(cr, cx + std::cos(ka) * (r * 0.60),
-                    cy + std::sin(ka) * (r * 0.60));
-      cairo_line_to(cr, cx + std::cos(ka) * (r * 0.97),
-                    cy + std::sin(ka) * (r * 0.97));
-      cairo_stroke(cr);
-    }
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.85);
-    cairo_set_line_width(cr, 1.1);
-    cairo_arc(cr, cx, cy, r - 0.5, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // White pointer line across the black skirt.
-    cairo_set_source_rgb(cr, 0.96, 0.96, 0.93);
-    cairo_set_line_width(cr, 2.2);
-    cairo_move_to(cr, cx + std::cos(a) * (r * 0.55),
-                  cy + std::sin(a) * (r * 0.55));
-    cairo_line_to(cr, cx + std::cos(a) * (r * 0.96),
-                  cy + std::sin(a) * (r * 0.96));
-    cairo_stroke(cr);
-
-    // Spun-silver aluminum center cap.
-    const double capR = r * 0.55;
-    cairo_pattern_t* cap = cairo_pattern_create_linear(
-        cx - capR, cy - capR, cx + capR, cy + capR);
-    cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.97, 0.98, 0.99);
-    cairo_pattern_add_color_stop_rgb(cap, 0.46, 0.72, 0.74, 0.77);
-    cairo_pattern_add_color_stop_rgb(cap, 0.54, 0.94, 0.95, 0.97);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.50, 0.52, 0.55);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-    cairo_set_source_rgba(cr, 0.12, 0.13, 0.14, 0.80);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_stroke(cr);
-  } else if (model == kXpress) {
-    // Empirical Labs Distressor: large white/silver numbered dial skirt with
-    // black tick notches, dark fluted inner ring, cream center cap, and black
-    // pointer line on the skirt.
-    cairo_pattern_t* skirt = cairo_pattern_create_linear(
-        cx - r, cy - r, cx + r, cy + r);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.0, 0.92, 0.91, 0.87);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.5, 0.78, 0.77, 0.73);
-    cairo_pattern_add_color_stop_rgb(skirt, 1.0, 0.58, 0.57, 0.54);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, skirt);
-    cairo_fill(cr);
-    cairo_pattern_destroy(skirt);
-
-    // Fine black dial notches around the white skirt.
-    for (int k = 0; k <= 10; ++k) {
-      const double ka = knobAngle(k / 10.0);
-      cairo_set_source_rgba(cr, 0.08, 0.08, 0.08, 0.75);
-      cairo_set_line_width(cr, 1.1);
-      cairo_move_to(cr, cx + std::cos(ka) * (r * 0.82),
-                    cy + std::sin(ka) * (r * 0.82));
-      cairo_line_to(cr, cx + std::cos(ka) * (r * 0.97),
-                    cy + std::sin(ka) * (r * 0.97));
-      cairo_stroke(cr);
-    }
-    cairo_set_source_rgba(cr, 0.05, 0.05, 0.05, 0.85);
-    cairo_set_line_width(cr, 1.1);
-    cairo_arc(cr, cx, cy, r - 0.5, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Dark fluted middle ring.
-    cairo_set_source_rgb(cr, 0.15, 0.16, 0.17);
-    cairo_arc(cr, cx, cy, r * 0.72, 0, 2 * kPi);
-    cairo_fill(cr);
-
-    // Off-white center cap.
-    const double capR = r * 0.54;
-    cairo_pattern_t* cap = cairo_pattern_create_radial(
-        cx - capR * 0.3, cy - capR * 0.3, capR * 0.08, cx, cy, capR);
-    cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.96, 0.95, 0.90);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.76, 0.75, 0.70);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-
-    // Bold black pointer line from the cap out to the skirt rim.
-    cairo_set_source_rgb(cr, 0.06, 0.06, 0.06);
-    cairo_set_line_width(cr, 2.5);
-    cairo_move_to(cr, cx + std::cos(a) * (r * 0.42),
-                  cy + std::sin(a) * (r * 0.42));
-    cairo_line_to(cr, cx + std::cos(a) * (r * 0.96),
-                  cy + std::sin(a) * (r * 0.96));
-    cairo_stroke(cr);
-  } else if (model == kVca) {
-    // SSL G-Comp: light grey fluted cylindrical body, matte blue top cap, and
-    // a crisp white pointer line extending from center to edge.
-    cairo_pattern_t* body = cairo_pattern_create_linear(
-        cx - r, cy - r, cx + r, cy + r);
-    cairo_pattern_add_color_stop_rgb(body, 0.0, 0.78, 0.79, 0.76);
-    cairo_pattern_add_color_stop_rgb(body, 0.55, 0.56, 0.57, 0.54);
-    cairo_pattern_add_color_stop_rgb(body, 1.0, 0.34, 0.35, 0.33);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, body);
-    cairo_fill(cr);
-    cairo_pattern_destroy(body);
-
-    // Fluted ribs on the grey outer cylinder.
-    for (int k = 0; k < 16; ++k) {
-      const double ka = a + k * (2.0 * kPi / 16.0);
-      cairo_set_source_rgba(cr, 0.12, 0.13, 0.14, 0.35);
-      cairo_set_line_width(cr, 1.2);
-      cairo_move_to(cr, cx + std::cos(ka) * (r * 0.74),
-                    cy + std::sin(ka) * (r * 0.74));
+      cairo_set_line_width(cr, std::max(1.0, r * 0.055));
+      cairo_move_to(cr, cx + std::cos(ka) * (r * 0.80),
+                    cy + std::sin(ka) * (r * 0.80));
       cairo_line_to(cr, cx + std::cos(ka) * (r * 0.98),
                     cy + std::sin(ka) * (r * 0.98));
       cairo_stroke(cr);
     }
-    cairo_set_source_rgba(cr, 0.05, 0.06, 0.08, 0.80);
-    cairo_set_line_width(cr, 1.1);
-    cairo_arc(cr, cx, cy, r - 0.5, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Classic SSL blue cap.
-    const double capR = r * 0.74;
-    cairo_pattern_t* cap = cairo_pattern_create_radial(
-        cx - capR * 0.3, cy - capR * 0.35, capR * 0.08, cx, cy, capR * 1.05);
-    cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.26, 0.66, 0.96);
-    cairo_pattern_add_color_stop_rgb(cap, 0.70, 0.12, 0.46, 0.78);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.06, 0.30, 0.56);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-    cairo_set_source_rgba(cr, 0.04, 0.14, 0.26, 0.75);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // White indicator line across the blue cap and grey collar.
-    cairo_set_source_rgb(cr, 0.97, 0.98, 1.0);
-    cairo_set_line_width(cr, 2.3);
-    cairo_move_to(cr, cx + std::cos(a) * (r * 0.14),
-                  cy + std::sin(a) * (r * 0.14));
-    cairo_line_to(cr, cx + std::cos(a) * (r * 0.94),
-                  cy + std::sin(a) * (r * 0.94));
-    cairo_stroke(cr);
-  } else if (model == kRed || model == kClean) {
-    // Focusrite Red / Logic Red Comp: machined aluminum knob with a raised
-    // diametric pinch bar running all the way across the cap and a white
-    // indicator slot on the active end.
-    cairo_pattern_t* skirt = cairo_pattern_create_linear(
-        cx - r, cy - r, cx + r, cy + r);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.0, 0.36, 0.34, 0.32);
-    cairo_pattern_add_color_stop_rgb(skirt, 1.0, 0.12, 0.10, 0.10);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, skirt);
-    cairo_fill(cr);
-    cairo_pattern_destroy(skirt);
-
-    const double capR = r * 0.86;
-    cairo_pattern_t* cap = cairo_pattern_create_linear(
-        cx - capR, cy - capR, cx + capR, cy + capR);
-    cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.95, 0.94, 0.90);
-    cairo_pattern_add_color_stop_rgb(cap, 0.45, 0.72, 0.70, 0.66);
-    cairo_pattern_add_color_stop_rgb(cap, 0.55, 0.88, 0.86, 0.82);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.46, 0.44, 0.41);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-    cairo_set_source_rgba(cr, 0.08, 0.07, 0.06, 0.75);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Raised diametric pinch bar across the full diameter of the cap.
-    cairo_save(cr);
-    cairo_translate(cr, cx, cy);
-    cairo_rotate(cr, a);
-    const double barHalfW = r * 0.20;
-    const double barLen = capR * 0.96;
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.38);
-    roundRect(cr, -barLen, -barHalfW + 1.5, barLen * 2.0, barHalfW * 2.0, 3.0);
-    cairo_fill(cr);
-
-    cairo_pattern_t* bar =
-        cairo_pattern_create_linear(0, -barHalfW, 0, barHalfW);
-    cairo_pattern_add_color_stop_rgb(bar, 0.0, 0.96, 0.95, 0.92);
-    cairo_pattern_add_color_stop_rgb(bar, 0.48, 0.64, 0.61, 0.56);
-    cairo_pattern_add_color_stop_rgb(bar, 0.52, 0.42, 0.39, 0.35);
-    cairo_pattern_add_color_stop_rgb(bar, 1.0, 0.74, 0.72, 0.68);
-    roundRect(cr, -barLen, -barHalfW, barLen * 2.0, barHalfW * 2.0, 3.0);
-    cairo_set_source(cr, bar);
-    cairo_fill_preserve(cr);
-    cairo_pattern_destroy(bar);
-    cairo_set_source_rgba(cr, 0.14, 0.12, 0.10, 0.80);
-    cairo_set_line_width(cr, 1.0);
-    cairo_stroke(cr);
-
-    // Bright white indicator line on the nose of the bar.
-    cairo_set_source_rgb(cr, 0.99, 0.98, 0.95);
-    cairo_set_line_width(cr, 2.2);
-    cairo_move_to(cr, r * 0.18, 0.0);
-    cairo_line_to(cr, barLen - 1.5, 0.0);
-    cairo_stroke(cr);
-    cairo_restore(cr);
-  } else if (model == kMolot) {
-    // Molot: heavy dark ebonite/bakelite military knob with a tapered raised
-    // pointer blade and a cream tip stripe.
-    cairo_pattern_t* base = cairo_pattern_create_radial(
-        cx - r * 0.3, cy - r * 0.35, r * 0.08, cx, cy, r * 1.08);
-    cairo_pattern_add_color_stop_rgb(base, 0.0, 0.26, 0.27, 0.23);
-    cairo_pattern_add_color_stop_rgb(base, 0.65, 0.10, 0.10, 0.09);
-    cairo_pattern_add_color_stop_rgb(base, 1.0, 0.03, 0.03, 0.03);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, base);
-    cairo_fill(cr);
-    cairo_pattern_destroy(base);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.85);
-    cairo_set_line_width(cr, 1.2);
-    cairo_arc(cr, cx, cy, r - 0.5, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Inner recessed dish.
-    cairo_set_source_rgba(cr, 0.06, 0.06, 0.05, 0.90);
-    cairo_arc(cr, cx, cy, r * 0.72, 0, 2 * kPi);
-    cairo_fill(cr);
-    cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.10);
-    cairo_set_line_width(cr, 0.9);
-    cairo_arc(cr, cx, cy, r * 0.72, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Tapered military pointer blade across the knob.
-    cairo_save(cr);
-    cairo_translate(cr, cx, cy);
-    cairo_rotate(cr, a);
-    cairo_pattern_t* blade =
-        cairo_pattern_create_linear(0, -r * 0.24, 0, r * 0.24);
-    cairo_pattern_add_color_stop_rgb(blade, 0.0, 0.32, 0.33, 0.29);
-    cairo_pattern_add_color_stop_rgb(blade, 0.5, 0.14, 0.14, 0.12);
-    cairo_pattern_add_color_stop_rgb(blade, 1.0, 0.05, 0.05, 0.04);
-    cairo_move_to(cr, r * 0.98, -r * 0.08);
-    cairo_line_to(cr, r * 0.98, r * 0.08);
-    cairo_line_to(cr, -r * 0.55, r * 0.22);
-    cairo_line_to(cr, -r * 0.55, -r * 0.22);
-    cairo_close_path(cr);
-    cairo_set_source(cr, blade);
-    cairo_fill_preserve(cr);
-    cairo_pattern_destroy(blade);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.85);
-    cairo_set_line_width(cr, 1.0);
-    cairo_stroke(cr);
-
-    // Cream pointer line along the nose of the blade.
-    setRgb(cr, skin.knobIndicator);
-    cairo_set_line_width(cr, 2.1);
-    cairo_move_to(cr, r * 0.18, 0.0);
-    cairo_line_to(cr, r * 0.94, 0.0);
-    cairo_stroke(cr);
-    cairo_restore(cr);
-  } else {
-    // Easy (Smash & Grab): black notched gear skirt, bright spun-silver cap,
-    // and a dark indicator dot near the outer edge of the silver cap.
-    cairo_pattern_t* skirt = cairo_pattern_create_radial(
-        cx - r * 0.25, cy - r * 0.30, r * 0.1, cx, cy, r * 1.08);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.0, 0.24, 0.26, 0.28);
-    cairo_pattern_add_color_stop_rgb(skirt, 0.7, 0.07, 0.08, 0.10);
-    cairo_pattern_add_color_stop_rgb(skirt, 1.0, 0.02, 0.02, 0.03);
-    cairo_arc(cr, cx, cy, r, 0, 2 * kPi);
-    cairo_set_source(cr, skirt);
-    cairo_fill(cr);
-    cairo_pattern_destroy(skirt);
-
-    for (int k = 0; k < 20; ++k) {
-      const double ka = a + k * (2.0 * kPi / 20.0);
-      cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.14);
-      cairo_set_line_width(cr, 1.3);
-      cairo_move_to(cr, cx + std::cos(ka) * (r * 0.74),
-                    cy + std::sin(ka) * (r * 0.74));
-      cairo_line_to(cr, cx + std::cos(ka) * (r * 0.98),
-                    cy + std::sin(ka) * (r * 0.98));
-      cairo_stroke(cr);
-    }
-
-    const double capR = r * 0.74;
-    cairo_pattern_t* cap = cairo_pattern_create_linear(
-        cx - capR, cy - capR, cx + capR, cy + capR);
-    cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.96, 0.97, 0.98);
-    cairo_pattern_add_color_stop_rgb(cap, 0.46, 0.74, 0.76, 0.78);
-    cairo_pattern_add_color_stop_rgb(cap, 0.54, 0.92, 0.94, 0.95);
-    cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.52, 0.55, 0.58);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-    cairo_set_source_rgba(cr, 0.08, 0.10, 0.12, 0.75);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Dark indicator dot + short notch on the spun-silver cap.
-    const double dx = cx + std::cos(a) * (capR * 0.68);
-    const double dy = cy + std::sin(a) * (capR * 0.68);
-    cairo_set_source_rgb(cr, 0.10, 0.12, 0.14);
-    cairo_arc(cr, dx, dy, std::max(2.2, r * 0.09), 0, 2 * kPi);
-    cairo_fill(cr);
   }
+  cairo_set_line_width(cr, 1.0);
+  cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.70);
+  cairo_arc(cr, cx, cy, r - 0.5, 0, 2 * kPi);
+  cairo_stroke(cr);
+
+  // Cap: the coloured insert on top of the skirt.
+  const double capR = r * 0.70;
+  const Rgb capHi = mix(skin.knobCap, {1, 1, 1}, 0.32);
+  const Rgb capLo = mix(skin.knobCapEdge, {0, 0, 0}, 0.10);
+  cairo_pattern_t* cap = cairo_pattern_create_linear(
+      cx - capR, cy - capR, cx + capR, cy + capR);
+  cairo_pattern_add_color_stop_rgb(cap, 0.0, capHi.r, capHi.g, capHi.b);
+  cairo_pattern_add_color_stop_rgb(cap, 0.55, skin.knobCap.r,
+                                   skin.knobCap.g, skin.knobCap.b);
+  cairo_pattern_add_color_stop_rgb(cap, 1.0, capLo.r, capLo.g, capLo.b);
+  cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
+  cairo_set_source(cr, cap);
+  cairo_fill(cr);
+  cairo_pattern_destroy(cap);
+  cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.55);
+  cairo_set_line_width(cr, 1.0);
+  cairo_arc(cr, cx, cy, capR, 0, 2 * kPi);
+  cairo_stroke(cr);
+
+  // Indicator line from the cap edge toward the pointer.
+  setRgb(cr, skin.knobIndicator, 0.95);
+  cairo_set_line_width(cr, std::max(2.0, r * 0.12));
+  cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND);
+  cairo_move_to(cr, cx + std::cos(a) * (capR * 0.30),
+                cy + std::sin(a) * (capR * 0.30));
+  cairo_line_to(cr, cx + std::cos(a) * (capR * 0.92),
+                cy + std::sin(a) * (capR * 0.92));
+  cairo_stroke(cr);
+  cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT);
 
   const double labelY = w.labelBelow ? cy + r * 1.44 + 20 : cy - r * 1.44 - 18;
-  text(cr, w.label, cx, labelY, 11, 1, skin.legend.r, skin.legend.g, skin.legend.b);
+  text(cr, w.label, cx, labelY, 11, 1, skin.legend.r, skin.legend.g,
+       skin.legend.b);
 }
 
 void Panel::drawButton(cairo_t* cr, const Widget& w, bool lit, int model) const {
   const Skin skin = skinFor(model);
-
-  if (isLimiter76(model)) {
-    // 1176-style mechanical push-button bank: dark recessed well, 3D beveled
-    // rectangular keycap that depresses inward when latched, with the ratio
-    // legend printed cleanly.
-    roundRect(cr, w.x - 2.0, w.y - 1.5, w.w + 4.0, w.h + 3.0, 2.5);
-    cairo_set_source_rgba(cr, 0.02, 0.02, 0.02, 0.88);
-    cairo_fill(cr);
-
-    const double inset = lit ? 1.5 : 0.0;
-    const double kx = w.x + inset * 0.5;
-    const double ky = w.y + inset;
-    const double kw = w.w - inset;
-    const double kh = w.h - inset;
-    cairo_pattern_t* key = cairo_pattern_create_linear(0, ky, 0, ky + kh);
-    if (lit) {
-      cairo_pattern_add_color_stop_rgb(key, 0.0, 0.95, 0.94, 0.90);
-      cairo_pattern_add_color_stop_rgb(key, 0.5, 0.84, 0.83, 0.78);
-      cairo_pattern_add_color_stop_rgb(key, 1.0, 0.68, 0.67, 0.62);
-    } else {
-      cairo_pattern_add_color_stop_rgb(key, 0.0, 0.24, 0.24, 0.25);
-      cairo_pattern_add_color_stop_rgb(key, 0.5, 0.13, 0.13, 0.14);
-      cairo_pattern_add_color_stop_rgb(key, 1.0, 0.06, 0.06, 0.07);
-    }
-    roundRect(cr, kx, ky, kw, kh, 2.0);
-    cairo_set_source(cr, key);
-    cairo_fill(cr);
-    cairo_pattern_destroy(key);
-
-    // Side bevel highlights on the mechanical keycap.
-    cairo_set_line_width(cr, 1.0);
-    setRgb(cr, {1.0, 1.0, 1.0}, lit ? 0.55 : 0.18);
-    roundRect(cr, kx + 0.5, ky + 0.5, kw - 1.0, kh - 1.0, 1.5);
-    cairo_stroke(cr);
-
-    const Rgb tc = lit ? Rgb{0.06, 0.06, 0.06} : Rgb{0.88, 0.88, 0.86};
-    text(cr, w.label, kx + kw * 0.5, ky + kh * 0.5 + 4.0, 11.5, 1, tc.r, tc.g,
-         tc.b);
-    return;
-  }
-
-  if (model == kXpress) {
-    // Distressor-style grey tactile push-cap with a round LED indicator dot
-    // (blue for NUKE, warm red/amber for the other ratios and distortion modes).
-    roundRect(cr, w.x - 1.0, w.y - 1.0, w.w + 2.0, w.h + 2.0, 3.5);
-    cairo_set_source_rgba(cr, 0.02, 0.02, 0.03, 0.80);
-    cairo_fill(cr);
-
-    cairo_pattern_t* cap = cairo_pattern_create_linear(0, w.y, 0, w.y + w.h);
-    if (lit) {
-      cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.42, 0.44, 0.47);
-      cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.24, 0.25, 0.27);
-    } else {
-      cairo_pattern_add_color_stop_rgb(cap, 0.0, 0.20, 0.21, 0.22);
-      cairo_pattern_add_color_stop_rgb(cap, 1.0, 0.11, 0.11, 0.12);
-    }
-    roundRect(cr, w.x, w.y, w.w, w.h, 3.0);
-    cairo_set_source(cr, cap);
-    cairo_fill(cr);
-    cairo_pattern_destroy(cap);
-
-    cairo_set_line_width(cr, 1.0);
-    setRgb(cr, {1.0, 1.0, 1.0}, lit ? 0.35 : 0.12);
-    roundRect(cr, w.x + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0, 2.5);
-    cairo_stroke(cr);
-
-    // Status LED dot on the left of the cap.
-    const bool nuke = std::strcmp(w.label, "NUKE") == 0;
-    const Rgb ledCol =
-        nuke ? Rgb{0.28, 0.78, 1.0}
-             : (w.param == P_DISTORTION ? Rgb{0.98, 0.32, 0.22}
-                                        : Rgb{0.98, 0.72, 0.20});
-    const double lx = w.x + 7.5;
-    const double ly = w.y + w.h * 0.5;
-    if (lit) {
-      setRgb(cr, ledCol, 0.38);
-      cairo_arc(cr, lx, ly, 4.8, 0, 2 * kPi);
-      cairo_fill(cr);
-      setRgb(cr, ledCol, 1.0);
-    } else {
-      setRgb(cr, ledCol, 0.22);
-    }
-    cairo_arc(cr, lx, ly, 2.4, 0, 2 * kPi);
-    cairo_fill(cr);
-
-    const Rgb tc = lit ? Rgb{0.98, 0.98, 0.96} : Rgb{0.72, 0.74, 0.76};
-    text(cr, w.label, w.x + w.w * 0.5 + 3.5, w.y + w.h * 0.5 + 3.8, 10.0, 1,
-         tc.r, tc.g, tc.b);
-    return;
-  }
-
   const Rgb base = lit ? skin.btnOn : skin.btnOff;
   roundRect(cr, w.x - 1.0, w.y - 1.0, w.w + 2.0, w.h + 2.0, 4.0);
   cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.50);
@@ -3363,161 +2451,39 @@ void Panel::drawToggle(cairo_t* cr, const Widget& w, bool on, int model) const {
   const double cx = w.x;
   const double cy = w.y + w.h * 0.5;
 
-  if (model == kEasy) {
-    // Smash & Grab pill-slot slide switch: dark recessed vertical stadium
-    // slot with a spun-silver circular slider puck that glides between top
-    // and bottom.
-    roundRect(cr, cx - w.w * 0.5, w.y, w.w, w.h, w.w * 0.5);
-    cairo_set_source_rgba(cr, 0.03, 0.08, 0.10, 0.92);
-    cairo_fill(cr);
-    cairo_set_line_width(cr, 1.2);
-    cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 0.22);
-    roundRect(cr, cx - w.w * 0.5 + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0,
-              (w.w - 1.0) * 0.5);
-    cairo_stroke(cr);
+  // Recessed slot with a coloured sliding puck (top = on, bottom = off).
+  roundRect(cr, cx - w.w * 0.5, w.y, w.w, w.h, w.w * 0.5);
+  cairo_set_source_rgba(cr, 0.02, 0.02, 0.03, 0.90);
+  cairo_fill(cr);
+  cairo_set_line_width(cr, 1.2);
+  setRgb(cr, {1.0, 1.0, 1.0}, 0.20);
+  roundRect(cr, cx - w.w * 0.5 + 0.5, w.y + 0.5, w.w - 1.0, w.h - 1.0,
+            (w.w - 1.0) * 0.5);
+  cairo_stroke(cr);
 
-    const double puckY = on ? (w.y + 14.0) : (w.y + w.h - 14.0);
-    const double pr = 10.5;
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.45);
-    cairo_arc(cr, cx + 0.6, puckY + 1.4, pr, 0, 2 * kPi);
-    cairo_fill(cr);
+  const double puckY = on ? (w.y + 14.0) : (w.y + w.h - 14.0);
+  const double pr = 10.5;
+  cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.45);
+  cairo_arc(cr, cx + 0.6, puckY + 1.4, pr, 0, 2 * kPi);
+  cairo_fill(cr);
 
-    cairo_pattern_t* puck = cairo_pattern_create_linear(
-        cx - pr, puckY - pr, cx + pr, puckY + pr);
-    cairo_pattern_add_color_stop_rgb(puck, 0.0, 0.96, 0.97, 0.98);
-    cairo_pattern_add_color_stop_rgb(puck, 0.5, 0.72, 0.75, 0.78);
-    cairo_pattern_add_color_stop_rgb(puck, 1.0, 0.48, 0.51, 0.54);
-    cairo_arc(cr, cx, puckY, pr, 0, 2 * kPi);
-    cairo_set_source(cr, puck);
-    cairo_fill(cr);
-    cairo_pattern_destroy(puck);
-    cairo_set_source_rgba(cr, 0.08, 0.12, 0.15, 0.80);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, puckY, pr, 0, 2 * kPi);
-    cairo_stroke(cr);
-  } else if (model == kRed) {
-    // Focusrite Red / Logic Red Comp: two stacked round illuminated push-buttons
-    // (top = AUTO, bottom = MAN) inside the toggle hit box.
-    const double rBtn = 10.5;
-    const double yTop = w.y + 14.0;
-    const double yBot = w.y + w.h - 14.0;
-    const double ys[2] = {yTop, yBot};
-    const bool litState[2] = {on, !on};
-    for (int i = 0; i < 2; ++i) {
-      const double by = ys[i];
-      const bool active = litState[i];
-      cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.55);
-      cairo_arc(cr, cx, by + 1.0, rBtn + 1.5, 0, 2 * kPi);
-      cairo_fill(cr);
-      if (active) {
-        cairo_set_source_rgba(cr, 1.0, 0.25, 0.15, 0.32);
-        cairo_arc(cr, cx, by, rBtn + 3.5, 0, 2 * kPi);
-        cairo_fill(cr);
-      }
-      cairo_pattern_t* bp = cairo_pattern_create_radial(
-          cx - 3.0, by - 3.5, 1.0, cx, by, rBtn);
-      if (active) {
-        cairo_pattern_add_color_stop_rgb(bp, 0.0, 1.0, 0.62, 0.42);
-        cairo_pattern_add_color_stop_rgb(bp, 0.55, 0.92, 0.20, 0.14);
-        cairo_pattern_add_color_stop_rgb(bp, 1.0, 0.48, 0.06, 0.05);
-      } else {
-        cairo_pattern_add_color_stop_rgb(bp, 0.0, 0.42, 0.14, 0.13);
-        cairo_pattern_add_color_stop_rgb(bp, 1.0, 0.18, 0.05, 0.05);
-      }
-      cairo_arc(cr, cx, by, rBtn, 0, 2 * kPi);
-      cairo_set_source(cr, bp);
-      cairo_fill(cr);
-      cairo_pattern_destroy(bp);
-      cairo_set_line_width(cr, 1.1);
-      cairo_set_source_rgba(cr, 0.10, 0.03, 0.03, 0.90);
-      cairo_arc(cr, cx, by, rBtn, 0, 2 * kPi);
-      cairo_stroke(cr);
-    }
-  } else {
-    // Classic 3D chrome bat-handle toggle switch with hex mounting nut and
-    // washer (2A, 3A, VCA, Molot).
-    const double nutR = 12.5;
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.45);
-    cairo_arc(cr, cx + 0.6, cy + 1.4, nutR + 1.2, 0, 2 * kPi);
-    cairo_fill(cr);
-
-    // Outer chrome washer.
-    cairo_pattern_t* washer = cairo_pattern_create_linear(
-        cx - nutR, cy - nutR, cx + nutR, cy + nutR);
-    cairo_pattern_add_color_stop_rgb(washer, 0.0, 0.88, 0.89, 0.90);
-    cairo_pattern_add_color_stop_rgb(washer, 0.5, 0.52, 0.54, 0.56);
-    cairo_pattern_add_color_stop_rgb(washer, 1.0, 0.24, 0.25, 0.27);
-    cairo_arc(cr, cx, cy, nutR, 0, 2 * kPi);
-    cairo_set_source(cr, washer);
-    cairo_fill(cr);
-    cairo_pattern_destroy(washer);
-    cairo_set_source_rgba(cr, 0.05, 0.05, 0.06, 0.80);
-    cairo_set_line_width(cr, 1.0);
-    cairo_arc(cr, cx, cy, nutR, 0, 2 * kPi);
-    cairo_stroke(cr);
-
-    // Hexagonal mounting nut.
-    const double hexR = 9.2;
-    cairo_new_path(cr);
-    for (int i = 0; i < 6; ++i) {
-      const double ha = (i * 60.0 + 30.0) * kPi / 180.0;
-      const double hx = cx + std::cos(ha) * hexR;
-      const double hy = cy + std::sin(ha) * hexR;
-      if (i == 0) {
-        cairo_move_to(cr, hx, hy);
-      } else {
-        cairo_line_to(cr, hx, hy);
-      }
-    }
-    cairo_close_path(cr);
-    cairo_pattern_t* hex = cairo_pattern_create_linear(
-        cx - hexR, cy - hexR, cx + hexR, cy + hexR);
-    cairo_pattern_add_color_stop_rgb(hex, 0.0, 0.95, 0.96, 0.97);
-    cairo_pattern_add_color_stop_rgb(hex, 0.5, 0.62, 0.64, 0.66);
-    cairo_pattern_add_color_stop_rgb(hex, 1.0, 0.30, 0.31, 0.33);
-    cairo_set_source(cr, hex);
-    cairo_fill_preserve(cr);
-    cairo_pattern_destroy(hex);
-    cairo_set_source_rgba(cr, 0.08, 0.08, 0.09, 0.85);
-    cairo_set_line_width(cr, 1.0);
-    cairo_stroke(cr);
-
-    // Dark bushing well in the center.
-    cairo_set_source_rgb(cr, 0.08, 0.08, 0.09);
-    cairo_arc(cr, cx, cy, 4.8, 0, 2 * kPi);
-    cairo_fill(cr);
-
-    // 3D tapered chrome bat lever pointing up (on) or down (off).
-    const double tipY = on ? (w.y + 8.0) : (w.y + w.h - 8.0);
-    cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.45);
-    cairo_set_line_width(cr, 6.4);
-    cairo_move_to(cr, cx + 0.8, cy + 1.2);
-    cairo_line_to(cr, cx + 0.8, tipY + 1.2);
-    cairo_stroke(cr);
-
-    cairo_pattern_t* bat =
-        cairo_pattern_create_linear(cx - 4.0, cy, cx + 4.0, cy);
-    cairo_pattern_add_color_stop_rgb(bat, 0.0, 0.45, 0.47, 0.50);
-    cairo_pattern_add_color_stop_rgb(bat, 0.42, 0.98, 0.99, 1.0);
-    cairo_pattern_add_color_stop_rgb(bat, 1.0, 0.28, 0.30, 0.32);
-    cairo_set_source(cr, bat);
-    cairo_set_line_width(cr, 5.2);
-    cairo_move_to(cr, cx, cy);
-    cairo_line_to(cr, cx, tipY);
-    cairo_stroke(cr);
-    cairo_pattern_destroy(bat);
-
-    // Rounded chrome ball tip on the bat handle.
-    cairo_pattern_t* tip = cairo_pattern_create_radial(
-        cx - 1.5, tipY - 1.5, 0.5, cx, tipY, 4.2);
-    cairo_pattern_add_color_stop_rgb(tip, 0.0, 1.0, 1.0, 1.0);
-    cairo_pattern_add_color_stop_rgb(tip, 0.65, 0.78, 0.80, 0.82);
-    cairo_pattern_add_color_stop_rgb(tip, 1.0, 0.32, 0.34, 0.36);
-    cairo_arc(cr, cx, tipY, 3.8, 0, 2 * kPi);
-    cairo_set_source(cr, tip);
-    cairo_fill(cr);
-    cairo_pattern_destroy(tip);
-  }
+  const Rgb base = on ? skin.btnOn : skin.btnOff;
+  const Rgb hi = mix(base, {1, 1, 1}, 0.45);
+  const Rgb lo = mix(base, {0, 0, 0}, 0.35);
+  cairo_pattern_t* puck = cairo_pattern_create_linear(
+      cx - pr, puckY - pr, cx + pr, puckY + pr);
+  cairo_pattern_add_color_stop_rgb(puck, 0.0, hi.r, hi.g, hi.b);
+  cairo_pattern_add_color_stop_rgb(puck, 0.55, base.r, base.g, base.b);
+  cairo_pattern_add_color_stop_rgb(puck, 1.0, lo.r, lo.g, lo.b);
+  cairo_arc(cr, cx, puckY, pr, 0, 2 * kPi);
+  cairo_set_source(cr, puck);
+  cairo_fill(cr);
+  cairo_pattern_destroy(puck);
+  cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, 0.70);
+  cairo_set_line_width(cr, 1.0);
+  cairo_arc(cr, cx, puckY, pr, 0, 2 * kPi);
+  cairo_stroke(cr);
+  (void)cy;
 
   text(cr, w.buttonText[0], cx, w.y - 8, 11.5, 1, skin.legend.r, skin.legend.g,
        skin.legend.b);

@@ -212,12 +212,12 @@ int main(int argc, char** argv) {
            (pi.flags & CLAP_PARAM_IS_HIDDEN) != 0;
   };
 
-  // Process a loud sine through the 76Blue model with the 'all' ratio, so it
-  // reduces gain, and check the output stays finite and bounded.
+  // Process a loud sine through the 670 model with input drive, so it reduces
+  // gain, and check the output stays finite and bounded.
   HostEvents events;
-  events.inputs.push_back(paramEvent(0, 0));   // model 76Blue
-  events.inputs.push_back(paramEvent(4, 8.0)); // ratio: ALL (top of the ladder)
-  events.inputs.push_back(paramEvent(2, 0.4)); // moderate input drive
+  events.inputs.push_back(paramEvent(0, 0));   // model 670
+  events.inputs.push_back(paramEvent(4, 3.0)); // ratio
+  events.inputs.push_back(paramEvent(2, 0.7)); // input drive
   clap_input_events_t inEvents{&events, inSize, inGet};
   clap_output_events_t outEvents{&events, outTryPush};
 
@@ -259,11 +259,11 @@ int main(int argc, char** argv) {
   check(meter->get(plugin) < -1.0, "gain-adjustment metering reports reduction");
 
   double value = 0.0;
-  check(params->get_value(plugin, 4, &value) && std::fabs(value - 8.0) < 1e-9,
+  check(params->get_value(plugin, 4, &value) && std::fabs(value - 3.0) < 1e-9,
         "ratio value round-trips through the host");
 
-  // 6:1 is on the shared ladder but not on the 76 button bank: it snaps to
-  // the nearest button (4:1), and the host sees the corrected value.
+  // A fractional ratio from the host rounds to the shared ladder step and the
+  // host sees the corrected value.
   {
     events.inputs.push_back(paramEvent(4, 4.0));
     clap_input_events_t snapIn{&events, inSize, inGet};
@@ -279,8 +279,8 @@ int main(int argc, char** argv) {
     plugin->process(plugin, &snapProc);
     events.inputs.clear();
     params->get_value(plugin, 4, &value);
-    check(std::fabs(value - 3.0) < 1e-9,
-          "76 ratio snaps to a button and is reported back");
+    check(std::fabs(value - 4.0) < 1e-9,
+          "ratio snaps to a ladder step and is reported back");
 
   // Oversampling changes the reported latency and asks the host for a
   // restart, because CLAP only allows latency to change while activating.
@@ -343,12 +343,21 @@ int main(int argc, char** argv) {
     events.inputs.clear();
   }
 
-  // The sweep started on 76Blue, which has no Easy controls.
+  // The sweep starts on 670: no ratio, make-up, knee, attack, limiter toggle
+  // or crunch on that model.
   plugin->on_main_thread(plugin);  // dispatch the initial rescan request
-  check(hidden(comp::P_BEEF), "Beef hidden on 76Blue");
+  check(hidden(comp::P_RATIO), "Ratio hidden on 670");
+  check(hidden(comp::P_MAKEUP), "Make-up hidden on 670");
+  check(hidden(comp::P_ATTACK), "Attack hidden on 670");
+  check(hidden(comp::P_DISTORTION), "Limiter toggle hidden on 670");
+  check(hidden(comp::P_SAT_DRIVE), "Crunch hidden on 670");
+  check(!hidden(comp::P_INPUT), "Input visible on 670");
+  check(!hidden(comp::P_THRESHOLD), "Threshold visible on 670");
+  check(!hidden(comp::P_RELEASE), "Time constant visible on 670");
+  check(!hidden(comp::P_VCA_LINK), "Link visible on 670");
 
-  // Switch to Clean: the Easy controls disappear from the host list.
-  events.inputs.push_back(paramEvent(0, 6.0));  // Clean
+  // Switch to 2254: its own controls appear and the 670-only Link hides.
+  events.inputs.push_back(paramEvent(0, 3.0));  // 2254
   clap_input_events_t modelIn{&events, inSize, inGet};
   clap_output_events_t modelOut{&events, outTryPush};
   clap_process_t modelProc{};
@@ -366,25 +375,33 @@ int main(int argc, char** argv) {
   const int rescansBefore = gRescans;
   plugin->on_main_thread(plugin);
   check(gRescans > rescansBefore, "main-thread callback rescans parameter info");
-  check(hidden(comp::P_BEEF), "Beef hidden on Clean");
-  check(hidden(comp::P_AIR), "Air hidden on Clean");
-  check(hidden(comp::P_DRUM_TYPE), "Drum Type hidden on Clean");
-  check(hidden(comp::P_EASY_MODE), "Character hidden on Clean");
-  check(hidden(comp::P_SAT_TYPE), "Saturation Type hidden on Clean");
-  check(hidden(comp::P_SAT_DRIVE), "Saturation hidden on Clean");
-  check(hidden(comp::P_STEREO_MODE), "Stereo Mode hidden on Clean");
-  check(!hidden(comp::P_THRESHOLD), "Threshold still visible on Clean");
-  check(!hidden(comp::P_RATIO), "Ratio still visible on Clean");
+  check(!hidden(comp::P_MAKEUP), "Make-up visible on 2254");
+  check(!hidden(comp::P_DISTORTION), "Limiter toggle visible on 2254");
+  check(!hidden(comp::P_SC_HPF), "Side-chain HPF visible on 2254");
+  check(hidden(comp::P_OUTPUT), "Output hidden on 2254");
+  check(hidden(comp::P_INPUT), "Input hidden on 2254");
+  check(hidden(comp::P_VCA_LINK), "Link hidden on 2254");
 
-  // Back to Easy: they return, and nothing else gained a flag.
-  events.inputs.push_back(paramEvent(0, 9.0));  // Easy
+  // Switch to Mini: Crunch appears, the compressor controls hide.
+  events.inputs.push_back(paramEvent(0, 7.0));  // Mini
   plugin->process(plugin, &modelProc);
   events.inputs.clear();
   plugin->on_main_thread(plugin);
-  check(!hidden(comp::P_BEEF), "Beef visible again on Easy");
-  check(!hidden(comp::P_DRUM_TYPE), "Drum Type visible again on Easy");
-  check(!hidden(comp::P_SAT_TYPE), "Saturation Type visible again on Easy");
-  check(hidden(comp::P_STEREO_MODE), "Stereo Mode stays hidden on Easy");
+  check(!hidden(comp::P_SAT_DRIVE), "Crunch visible on Mini");
+  check(!hidden(comp::P_INPUT), "Input visible on Mini");
+  check(hidden(comp::P_THRESHOLD), "Threshold hidden on Mini");
+  check(hidden(comp::P_RATIO), "Ratio hidden on Mini");
+  check(hidden(comp::P_MAKEUP), "Make-up hidden on Mini");
+
+  // Switch to 436: the Compress/Limit toggle shares the Ratio slot.
+  events.inputs.push_back(paramEvent(0, 5.0));  // 436
+  plugin->process(plugin, &modelProc);
+  events.inputs.clear();
+  plugin->on_main_thread(plugin);
+  check(!hidden(comp::P_RATIO), "Compress/Limit switch visible on 436");
+  check(!hidden(comp::P_INPUT), "Input visible on 436");
+  check(hidden(comp::P_ATTACK), "Attack hidden on 436");
+  check(hidden(comp::P_VCA_LINK), "Link hidden on 436");
 
   // State round trip: save, change, restore.
   MemStream saved;
@@ -552,34 +569,31 @@ int main(int argc, char** argv) {
         return v;
       };
 
-      selectModel(0.0);  // 76Blue
+      selectModel(0.0);  // 670
       double inBefore = paramValue(2);
-      drag(112, 520, -50);
-      std::printf("  76 input %.2f -> %.2f\n", inBefore, paramValue(2));
-      check(paramValue(2) > inBefore + 0.05, "dragging 76 INPUT moves it");
-      rightClick(930, 500);
+      drag(140, 520, -50);
+      std::printf("  670 input %.2f -> %.2f\n", inBefore, paramValue(2));
+      check(paramValue(2) > inBefore + 0.05, "dragging 670 INPUT moves it");
+      rightClick(912, 500);
       key(XK_minus);
       key(XK_6);
       key(XK_Return);
       check(std::fabs(paramValue(8) - 0.25) < 1e-4,
             "right-click typed value enters -6 dB");
       double outBefore = paramValue(8);
-      drag(930, 500, -50);
-      std::printf("  76 output %.2f -> %.2f\n", outBefore, paramValue(8));
-      check(paramValue(8) > outBefore + 0.05, "dragging 76 OUTPUT moves it");
-
-      selectModel(4.0);  // Xpress: DISTORTION advances on click at (890,260)
-      drag(880, 411, 0);  // the DIST 3 button
-      std::printf("  Xpress distortion mode -> %.2f\n", paramValue(11));
-      check(paramValue(11) == 2.0, "clicking DIST 3 selects that mode");
+      drag(912, 500, -50);
+      std::printf("  670 output %.2f -> %.2f\n", outBefore, paramValue(8));
+      check(paramValue(8) > outBefore + 0.05, "dragging 670 OUTPUT moves it");
 
       // Text values must be readable, not bare numbers.
       {
         char buf[128] = {0};
         params->value_to_text(plugin, 0, 0.0, buf, sizeof(buf));
-        check(std::strcmp(buf, "76Blue") == 0, "model reads as a name");
-        params->value_to_text(plugin, 11, 2.0, buf, sizeof(buf));
-        check(std::strcmp(buf, "Dist 3") == 0, "distortion reads as a mode");
+        check(std::strcmp(buf, "670") == 0, "model reads as a name");
+        params->value_to_text(plugin, 0, 3.0, buf, sizeof(buf));
+        check(std::strcmp(buf, "2254") == 0, "model 3 reads as 2254");
+        params->value_to_text(plugin, 11, 1.0, buf, sizeof(buf));
+        check(std::strcmp(buf, "On") == 0, "limiter toggle reads On");
         params->value_to_text(plugin, 13, 0.0, buf, sizeof(buf));
         check(std::strcmp(buf, "Off") == 0, "limiter reads as On/Off");
       }
@@ -606,17 +620,18 @@ int main(int argc, char** argv) {
               "every model reports its own name");
       }
 
-      selectModel(5.0);  // VCA: RATIO knob at (400,424)
+      selectModel(2.0);  // Twin 78: RATIO knob at (240,424)
       double ratioBefore = paramValue(4);
-      drag(400, 424, 60);
-      std::printf("  VCA ratio %.2f -> %.2f\n", ratioBefore, paramValue(4));
-      check(paramValue(4) < ratioBefore, "dragging VCA RATIO moves it");
+      drag(240, 424, 60);
+      std::printf("  Twin 78 ratio %.2f -> %.2f\n", ratioBefore, paramValue(4));
+      check(paramValue(4) < ratioBefore, "dragging Twin 78 RATIO moves it");
 
-      selectModel(2.0);  // 2A: GAIN at (560,446)
+      selectModel(3.0);  // 2254: MAKE UP at (560,424)
       double gainBefore = paramValue(7);
-      drag(560, 446, -50);
-      std::printf("  2A gain %.2f -> %.2f\n", gainBefore, paramValue(7));
-      check(paramValue(7) > gainBefore + 0.05, "dragging 2A GAIN moves it");
+      drag(560, 424, -50);
+      std::printf("  2254 make-up %.2f -> %.2f\n", gainBefore, paramValue(7));
+      check(paramValue(7) > gainBefore + 0.05,
+            "dragging 2254 MAKE UP moves it");
 
       // Mono buffers must not crash: the plugin mirrors the left channel.
       {
@@ -681,18 +696,19 @@ int main(int argc, char** argv) {
           return false;
         };
         check(hasParam(gridLayout, comp::P_INPUT) &&
-                  hasParam(gridLayout, comp::P_MAKEUP),
-              "76Blue embedded grid lays out its model controls");
-        const auto easyLayout = comp::embed::buildLayout(260.0, 560.0, 9);
-        const auto vcaLayout = comp::embed::buildLayout(260.0, 560.0, 5);
-        check(hasParam(easyLayout, comp::P_BEEF) &&
-                  hasParam(easyLayout, comp::P_EASY_MODE) &&
-                  !hasParam(easyLayout, comp::P_VCA_LINK),
-              "Easy embedded layout swaps in the Easy controls");
-        check(hasParam(vcaLayout, comp::P_VCA_LINK) &&
-                  hasParam(vcaLayout, comp::P_VCA_AUTO) &&
-                  !hasParam(vcaLayout, comp::P_BEEF),
-              "VCA embedded layout swaps in the VCA controls");
+                  hasParam(gridLayout, comp::P_THRESHOLD) &&
+                  hasParam(gridLayout, comp::P_VCA_LINK),
+              "670 embedded grid lays out its model controls");
+        const auto n2254Layout = comp::embed::buildLayout(260.0, 560.0, 3);
+        const auto miniLayout = comp::embed::buildLayout(260.0, 560.0, 7);
+        check(hasParam(n2254Layout, comp::P_MAKEUP) &&
+                  hasParam(n2254Layout, comp::P_DISTORTION) &&
+                  !hasParam(n2254Layout, comp::P_OUTPUT),
+              "2254 embedded layout swaps in the 2254 controls");
+        check(hasParam(miniLayout, comp::P_SAT_DRIVE) &&
+                  hasParam(miniLayout, comp::P_INPUT) &&
+                  !hasParam(miniLayout, comp::P_THRESHOLD),
+              "Mini embedded layout swaps in the Mini controls");
 
         FakeBitmap bitmap(260, 560);
         reaper::DrawInfo draw{};
@@ -700,7 +716,7 @@ int main(int argc, char** argv) {
         draw.dpi = 256;
         draw.width = bitmap.w;
         draw.height = bitmap.h;
-        selectModel(0.0);  // 76Blue
+        selectModel(0.0);  // 670
         check(embed->inline_editor(plugin, reaper::WM_PAINT, &bitmap, &draw) == 1,
               "embedded UI paints");
         unsigned long long checksum = 0;
@@ -716,8 +732,20 @@ int main(int argc, char** argv) {
             break;
           }
         }
-        check(inputCell != nullptr, "embedded strip lays out 76 INPUT");
+        check(inputCell != nullptr, "embedded strip lays out 670 INPUT");
         if (inputCell != nullptr) {
+          {
+            // Clear any pending dirty flags from the earlier UI drag, then
+            // reset the input knob to noon through the host event path.
+            clap_input_events_t emptyIn{&events, inSize, inGet};
+            clap_output_events_t dummyOut{&events, outTryPush};
+            params->flush(plugin, &emptyIn, &dummyOut);
+            events.outputs.clear();
+            events.inputs.push_back(paramEvent(comp::P_INPUT, 0.5));
+            clap_input_events_t resetIn{&events, inSize, inGet};
+            params->flush(plugin, &resetIn, nullptr);
+            events.inputs.clear();
+          }
           const double before = paramValue(comp::P_INPUT);
           draw.mouse_x = static_cast<int>(inputCell->x + inputCell->w * 0.5);
           draw.mouse_y = static_cast<int>(inputCell->y + inputCell->h * 0.5);
@@ -730,9 +758,9 @@ int main(int argc, char** argv) {
           check(after > before + 0.05, "embedded drag moves 76 INPUT");
         }
 
-        // Repaint Easy through the embedded UI after changing model, then
+        // Repaint 2254 through the embedded UI after changing model, then
         // check the model-specific pixels really changed.
-        selectModel(9.0);
+        selectModel(3.0);
         FakeBitmap easyBitmap(260, 560);
         reaper::DrawInfo easyDraw = draw;
         easyDraw.mouse_x = 0;

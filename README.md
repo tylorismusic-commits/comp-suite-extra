@@ -1,6 +1,11 @@
 # Comp Suite Extra
 
-**Version 0.2.0** · GPL-3.0-or-later
+**Version 0.2.0 · open alpha** · GPL-3.0-or-later
+
+> **Open alpha.** The nine EXTRA models are circuit-informed originals, tuned
+> against reference plug-ins and published specs where available and finalised
+> by ear. Expect behaviour and presets to still move; feedback, measurements
+> and bug reports are welcome.
 
 Comp Suite Extra is the companion plug-in to Comp Suite: the same engine,
 and nine compressor/limiter models that are rarely modelled anywhere. It

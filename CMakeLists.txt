@@ -331,6 +331,12 @@ add_executable(comp_retune_presets tools/retune_presets.cpp)
 target_include_directories(comp_retune_presets PRIVATE "${CMAKE_SOURCE_DIR}/src")
 target_compile_features(comp_retune_presets PRIVATE cxx_std_17)
 
+# Prints raw and trimmed noon levels for every model, so the calibration
+# trim table can be re-checked after a model change.  Development aid.
+add_executable(comp_calibrate tools/calibrate.cpp)
+target_include_directories(comp_calibrate PRIVATE "${CMAKE_SOURCE_DIR}/src")
+target_compile_features(comp_calibrate PRIVATE cxx_std_17)
+
 # ---------------------------------------------------------------------------
 # LV2 build: same DSP and panel as the CLAP, exposed as an LV2 plugin + X11 UI.
 # ---------------------------------------------------------------------------

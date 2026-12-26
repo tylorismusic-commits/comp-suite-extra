@@ -29,15 +29,15 @@ enum class Model : int {
 // calibrated level and does not change the dynamics.
 inline constexpr float kModelTrimDb[static_cast<std::size_t>(
     Model::Count)] = {
-    0.0f,   // F670
-    2.7f,   // D160
+    -0.3f,  // F670 (tuned to T-RackS VC-670)
+    6.7f,   // D160 (tuned to RF-16VU)
     -0.5f,  // Twin78
-    1.8f,   // N2254
+    -0.1f,  // N2254 (tuned to T-RackS British Channel)
     -0.1f,  // Sta
-    0.5f,   // A436
+    -0.1f,  // A436
     0.8f,   // F864
-    0.6f,   // Mini
-    2.7f,   // Ds1
+    1.6f,   // Mini
+    3.0f,   // Ds1
 };
 
 // Every control is normalised to 0..1.  Each model maps the shared slots to

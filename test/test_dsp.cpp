@@ -361,8 +361,8 @@ int main() {
     c.satDrive = 0.5f;
     c.distortion = 0.0f;
     c.link = 1.0f;
-    const Render r = renderSine(engine, c, 500.0f, -30.0f, 0.5f);
-    const float inRms = dbToGain(-30.0f) / std::sqrt(2.0f);
+    const Render r = renderSine(engine, c, 500.0f, -45.0f, 0.5f);
+    const float inRms = dbToGain(-45.0f) / std::sqrt(2.0f);
     const float outDb = gainToDb(rmsTail(r.left, 0.1f)) - gainToDb(inRms);
     const float expectedDb = kModelTrimDb[m];
     char label[96];

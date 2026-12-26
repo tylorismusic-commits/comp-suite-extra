@@ -17,6 +17,30 @@
   renderer (cap, skirt, knurl, indicator colours from the model's skin) and a
   simplified toggle/pill renderer.
 
+### Tuning
+
+- **670 tuned to IK Multimedia T-RackS VC-670** (same test signals, measured
+  with `tools/ref_tune.py`): input gain −10…+10 dB with the reference's quiet
+  gain, threshold on the hardware 0–10 sensitivity scale (higher = lower
+  threshold), 3.6–6:1 with a 6 dB knee as the threshold rises, output
+  −15…+15 dB, six time-constant positions recalibrated (attack ≈ 1 ms,
+  release 0.1 / 0.1 / 0.35 / 0.95 / 1.8 s and a slow two-stage tail on
+  position 6), and much lower harmonic colour (H2 ≈ −61 dB, H3 ≈ −71 dB).
+- **160 tuned to Riverflux Audio RF-16VU**: threshold mapped to the
+  reference's 0.01–3 V RMS range, compression law 1:1–30:1, centre knee now
+  hard (OverEasy available above centre), release shortened to the measured
+  ~100 ms, harmonics matched (H3 ≈ −67 dB, H2 ≈ −80 dB). All nine static-curve
+  points land within 0.4 dB of the reference at 4:1 and 8:1.
+- **2254 ballpark-tuned to IK British Channel's compressor** (the installed
+  Analog Obsession BritChannel has no compressor section): threshold
+  +3…−27 dBFS, effective ratio ≈ 1.7–5:1, attack 1–100 ms, release 15–270 ms,
+  H2/H3/H5 within a few dB of the reference; make-up stays on the output.
+- **STA** now 3.3:1, attack 25–75 ms with recovery 0.4–11 s and a long tail;
+  **436** now 2:1/4:1 with fixed 50 ms attack and 0.3–1.3 s release;
+  **864** now 10:1 with a slow (~2 s) release; **Twin 78** attack 20 µs–2 ms;
+  **DS1** attack 0.1–50 ms. Tuning data in `tools/ref_tune.py`.
+- Level trims recalibrated after tuning (all nine noon levels within 0.1 dB).
+
 ### Added
 
 - **Track identity refresh** (from Comp Suite): the CLAP now refreshes its

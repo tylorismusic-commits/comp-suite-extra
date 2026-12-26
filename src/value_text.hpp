@@ -38,23 +38,51 @@ inline bool modelUsesInput(int model) {
   return model == 0 || model == 2 || (model >= 4 && model <= 7);
 }
 inline double inputDb(int model, double v) {
-  return (model == 0 ? 24.0 : 36.0) * (v - 0.5);
+  if (model == 0) return 20.0 * v - 10.0;  // 670: -10..+10 dB
+  return 36.0 * (v - 0.5);
 }
 inline double inputValue(int model, double db) {
-  return model == 0 ? db / 24.0 + 0.5 : db / 36.0 + 0.5;
+  if (model == 0) return (db + 10.0) / 20.0;
+  return db / 36.0 + 0.5;
 }
 inline bool modelUsesThreshold(int model) {
   return model == 0 || model == 1 || model == 3 || model == 8;
 }
+// 670 threshold is the hardware-style 0..10 sensitivity scale (higher = more
+// compression); 160 maps the RF-16VU's 0.01-3 V RMS threshold; 2254 maps the
+// British Channel's +10..-20 dB scale; DS1 is dBFS.
 inline double thresholdDb(int model, double v) {
-  if (model == 0) return -24.0 + 24.0 * v;
-  if (model == 3) return -40.0 + 34.0 * v;
+  if (model == 0) return 10.0 * v;
+  if (model == 1) return -52.6 + 49.5 * v;
+  if (model == 3) return 3.3 - 30.0 * v;
   return -40.0 + 40.0 * v;
 }
 inline double thresholdValue(int model, double db) {
-  if (model == 0) return (db + 24.0) / 24.0;
-  if (model == 3) return (db + 40.0) / 34.0;
+  if (model == 0) return db / 10.0;
+  if (model == 1) return (db + 52.6) / 49.5;
+  if (model == 3) return (3.3 - db) / 30.0;
   return (db + 40.0) / 40.0;
+}
+// 160 compression law: 1:1 to 30:1 across the shared ratio ladder steps.
+inline constexpr double kComp160[9] = {1.0, 1.7, 2.2, 2.9, 3.9,
+                                       5.1, 6.8, 11.0, 30.0};
+inline double ratio160(double knob8) {
+  const double c = std::clamp(knob8, 0.0, 8.0);
+  const int i = std::min(static_cast<int>(c), 7);
+  const double f = c - i;
+  return kComp160[i] + (kComp160[i + 1] - kComp160[i]) * f;
+}
+inline double ratio160Knob(double ratio) {
+  int best = 0;
+  double delta = 1.0e9;
+  for (int i = 0; i < 9; ++i) {
+    const double d = std::fabs(kComp160[i] - ratio);
+    if (d < delta) {
+      delta = d;
+      best = i;
+    }
+  }
+  return static_cast<double>(best);
 }
 inline bool modelUsesAttack(int model) {
   return model == 2 || model == 3 || model == 8;
@@ -67,16 +95,16 @@ inline bool modelUsesLadderRatio(int model) {
   return model == 2 || model == 3 || model == 8;
 }
 inline double attackMs(int model, double v) {
-  if (model == 2) return 0.05 * std::pow(100.0, v);
-  if (model == 3) return 0.1 * std::pow(200.0, v);
-  return 0.2 * std::pow(250.0, v);
+  if (model == 2) return 0.02 * std::pow(100.0, v);
+  if (model == 3) return 1.0 * std::pow(100.0, v);
+  return 0.1 * std::pow(500.0, v);
 }
 inline double releaseMs(int model, double v) {
   switch (model) {
     case 2: return 50.0 * std::pow(40.0, v);
-    case 3: return 50.0 * std::pow(60.0, v);
-    case 4: return 250.0 * std::pow(16.0, v);
-    case 5: return 150.0 * std::pow(20.0, v);
+    case 3: return 15.0 * std::pow(18.0, v);
+    case 4: return 400.0 * std::pow(27.5, v);
+    case 5: return 300.0 * std::pow(4.333, v);
     default: return 50.0 * std::pow(40.0, v);
   }
 }
@@ -109,8 +137,10 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
       }
       return buf;
     case P_THRESHOLD:
-      if (modelUsesThreshold(model)) {
-        std::snprintf(buf, sizeof(buf), "%.1f dB",
+      if (model == 0) {
+        std::snprintf(buf, sizeof(buf), "%.1f", thresholdDb(model, value));
+      } else if (modelUsesThreshold(model)) {
+        std::snprintf(buf, sizeof(buf), "%+.1f dB",
                       thresholdDb(model, value));
       } else {
         std::snprintf(buf, sizeof(buf), "%.0f%%", value * 100.0);
@@ -119,8 +149,7 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
     case P_RATIO: {
       const int step = hdsp::ratioStepFrom(static_cast<float>(value));
       if (model == 1) {
-        std::snprintf(buf, sizeof(buf), "%.1f:1",
-                      std::pow(20.0, std::clamp(value / 8.0, 0.0, 1.0)));
+        std::snprintf(buf, sizeof(buf), "%.1f:1", ratio160(value));
       } else if (model == 5) {
         return value >= 0.5 ? "Limit" : "Compress";
       } else if (model == 4 || model == 6 || model == 7) {
@@ -167,7 +196,11 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
       }
       return buf;
     case P_OUTPUT:
-      std::snprintf(buf, sizeof(buf), "%+.1f dB", -12.0 + 24.0 * value);
+      if (model == 0) {
+        std::snprintf(buf, sizeof(buf), "%+.1f dB", 30.0 * (value - 0.5));
+      } else {
+        std::snprintf(buf, sizeof(buf), "%+.1f dB", -12.0 + 24.0 * value);
+      }
       return buf;
     case P_MIX:
       std::snprintf(buf, sizeof(buf), "%.0f%%", value * 100.0);
@@ -180,7 +213,8 @@ inline std::string formatParamValue(const Shared& shared, uint32_t id,
       return buf;
     case P_KNEE:
       if (model == 1) {
-        std::snprintf(buf, sizeof(buf), "%.1f dB", 12.0 * value);
+        std::snprintf(buf, sizeof(buf), "%.1f dB",
+                      12.0 * std::max(value - 0.5, 0.0));
       } else {
         std::snprintf(buf, sizeof(buf), "%.0f%%", value * 100.0);
       }
@@ -262,7 +296,7 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
   switch (id) {
     case P_RATIO: {
       if (model == 1) {
-        *out = clamp01(std::log(std::max(value, 1.0)) / std::log(20.0)) * 8.0;
+        *out = ratio160Knob(value);
         return true;
       }
       if (model == 5) {
@@ -290,11 +324,11 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
       return true;
     case P_ATTACK: {
       if (model == 2) {
-        *out = std::log(std::max(ms(), 0.001) / 0.05) / std::log(100.0);
+        *out = std::log(std::max(ms(), 0.001) / 0.02) / std::log(100.0);
       } else if (model == 3) {
-        *out = std::log(std::max(ms(), 0.001) / 0.1) / std::log(200.0);
+        *out = std::log(std::max(ms(), 0.001) / 1.0) / std::log(100.0);
       } else if (model == 8) {
-        *out = std::log(std::max(ms(), 0.001) / 0.2) / std::log(250.0);
+        *out = std::log(std::max(ms(), 0.001) / 0.1) / std::log(500.0);
       } else {
         *out = percent();
       }
@@ -320,11 +354,11 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
       } else if (model == 2 || model == 8) {
         *out = std::log(std::max(ms(), 0.01) / 50.0) / std::log(40.0);
       } else if (model == 3) {
-        *out = std::log(std::max(ms(), 0.01) / 50.0) / std::log(60.0);
+        *out = std::log(std::max(ms(), 0.1) / 15.0) / std::log(18.0);
       } else if (model == 4) {
-        *out = std::log(std::max(ms(), 0.01) / 250.0) / std::log(16.0);
+        *out = std::log(std::max(ms(), 0.1) / 400.0) / std::log(27.5);
       } else if (model == 5) {
-        *out = std::log(std::max(ms(), 0.01) / 150.0) / std::log(20.0);
+        *out = std::log(std::max(ms(), 0.1) / 300.0) / std::log(4.333);
       } else {
         *out = percent();
       }
@@ -334,7 +368,7 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
       *out = model == 3 ? (value + 12.0) / 24.0 : value / 20.0 + 0.5;
       return true;
     case P_OUTPUT:
-      *out = (value + 12.0) / 24.0;
+      *out = model == 0 ? value / 30.0 + 0.5 : (value + 12.0) / 24.0;
       return true;
     case P_MIX:
     case P_VCA_LINK:
@@ -348,7 +382,8 @@ inline bool parseParamValue(const Shared& shared, uint32_t id,
       }
       return true;
     case P_KNEE:
-      *out = model == 1 ? value / 12.0 : percent();
+      *out = model == 1 ? std::clamp(0.5 + value / 12.0, 0.0, 1.0)
+                        : percent();
       return true;
     case P_SAT_DRIVE:
       *out = percent();

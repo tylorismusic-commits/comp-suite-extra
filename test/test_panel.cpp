@@ -126,11 +126,11 @@ int main() {
           "670 typed 5 s selects position 4");
     check(formatParamValue(shared, P_RELEASE, 0.4) == "2 s",
           "670 time position 3 reads as 2 s");
-    check(formatParamValue(shared, P_THRESHOLD, 0.5) == "-12.0 dB",
-          "670 threshold reads in dB");
+    check(formatParamValue(shared, P_THRESHOLD, 0.5) == "5.0",
+          "670 threshold reads on the hardware 0-10 scale");
     Shared s160;
     s160.set(P_MODEL, 1);
-    check(formatParamValue(s160, P_RATIO, 4.0) == "4.5:1",
+    check(formatParamValue(s160, P_RATIO, 4.0) == "3.9:1",
           "160 compression reads as a ratio");
     Shared s2254;
     s2254.set(P_MODEL, 3);

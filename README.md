@@ -15,6 +15,32 @@ descriptions of the hardware's topology — gain cell, detector, side-chain,
 transformers and time constants — and then tuned by measurement and ear
 against programme material and, where available, reference plug-ins.
 
+Tuning references used (measured with `tools/ref_tune.py` on the same test
+signals):
+
+- **670** — tuned against IK Multimedia's T-RackS VC-670: static curve, the
+  six time-constant positions, input/threshold interaction and harmonic
+  levels are matched within a few tenths of a dB.
+- **160** — tuned against Riverflux Audio's RF-16VU COMP: threshold scale,
+  1:1–30:1 compression law, hard knee, attack/release and harmonics.
+- **2254** — ballpark-tuned against the compressor section of IK
+  Multimedia's British Channel (Analog Obsession's installed BritChannel is
+  a preamp/EQ with no compressor section): threshold scale, the gentler
+  effective ratio curve, attack/release ranges and a very clean harmonic
+  profile.
+- **STA** — Gates documentation: 3.3:1, 25–75 ms attack, 0.4–11 s recovery
+  with a long tail.
+- **436** — Altec 436C documentation: 2:1–4:1, fixed 50 ms attack, 0.3–1.3 s
+  release.
+- **864** — Federal AM-864U notes: 10:1 limiting, fixed attack and a slow
+  (~2 s) release.
+- **Twin 78** — 1178-family FET behaviour: 20 µs–2 ms attack, 50 ms–2 s
+  release, shared ratio ladder, dual/linked detection.
+- **DS1** — Drawmer VCA conventions: 0.1–50 ms attack, 50 ms–2 s release,
+  optional program-dependent auto release.
+- **Mini** — no reference; voiced from the description of the unit's fast
+  solid-state limiting and crunchy upper-mid presence.
+
 ## Tabs
 
 | Tab | Hardware family (docs only) | Controls | Character |

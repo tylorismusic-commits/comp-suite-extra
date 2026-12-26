@@ -173,17 +173,20 @@ const char* const kScaleLimit[] = {"-24", "-18", "-12", "-6", "0"};
 const char* const kScaleOutputGeneric[] = {"-12", "0", "+12"};
 // Comp Suite EXTRA scales.
 const char* const kScaleTime670[] = {"1", "2", "3", "4", "5", "6"};
-const char* const kScale160Knee[] = {"HARD", "3", "6", "9", "12 dB"};
-const char* const kScaleTwinAttack[] = {"50 us", "0.2", "0.8", "2.5", "5 ms"};
+const char* const kScale670Thresh[] = {"0", "2.5", "5", "7.5", "10"};
+const char* const kScale160Thresh[] = {"-55", "-43", "-31", "-18", "-6"};
+const char* const kScale160Knee[] = {"", "", "HARD", "", "SOFT"};
+const char* const kScaleTwinAttack[] = {"20 us", "0.1", "0.45", "0.95", "2 ms"};
 const char* const kScaleTwinRelease[] = {"50 ms", "0.2", "0.5", "1", "2 s"};
-const char* const kScale2254Attack[] = {"0.1", "0.5", "2", "8", "20 ms"};
-const char* const kScale2254Release[] = {"50 ms", "0.2", "0.5", "1.5", "3 s"};
-const char* const kScaleDsAttack[] = {"0.2", "1", "4", "15", "50 ms"};
+const char* const kScale2254Thresh[] = {"3", "-4", "-12", "-19", "-27"};
+const char* const kScale2254Attack[] = {"1", "3.2", "10", "32", "100 ms"};
+const char* const kScale2254Release[] = {"15 ms", "30", "75", "150", "270 ms"};
+const char* const kScaleDsAttack[] = {"0.1", "0.7", "3.2", "14", "50 ms"};
 const char* const kScaleDsRelease[] = {"50 ms", "0.2", "0.5", "1", "2 s"};
 const char* const kScaleLink[] = {"DUAL", "", "", "", "LINKED"};
 const char* const kScaleBias[] = {"LOW", "25", "50", "75", "HIGH"};
-const char* const kScaleStaRecovery[] = {"0.25 s", "0.5", "1.1", "2.1", "4 s"};
-const char* const kScale436Recovery[] = {"0.15 s", "0.7", "1.5", "2.2", "3 s"};
+const char* const kScaleStaRecovery[] = {"0.4 s", "0.9", "2.1", "4.8", "11 s"};
+const char* const kScale436Recovery[] = {"0.3 s", "0.45", "0.65", "0.95", "1.3 s"};
 
 const char* const kMeterLabelsGr[] = {"0", "2", "4", "6", "8", "10", "12", "14", "16", "18", "20"};
 const char* const kMeterLabelsVu[] = {"-20", "-10", "-7", "-5", "-3", "-1", "0", "+1", "+2", "+3"};
@@ -541,7 +544,7 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
   switch (model) {
     case kF670: {
       knob(P_INPUT, 140, 520, 26, "INPUT", {}, true);
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
+      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScale670Thresh));
       knob(P_RELEASE, 400, 424, 32, "TIME CONST", sc(kScaleTime670), false, 6,
            1.62);
       knob(P_VCA_LINK, 560, 424, 28, "LINK", sc(kScaleLink), false, 0, 1.60);
@@ -550,7 +553,7 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
       break;
     }
     case kD160: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
+      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScale160Thresh));
       knob(P_RATIO, 400, 424, 34, "COMPRESSION", {});
       knob(P_KNEE, 560, 424, 30, "OVER EASY", sc(kScale160Knee));
       knob(P_MIX, 796, 508, 25, "MIX", sc(kScaleMix), true);
@@ -568,7 +571,7 @@ void Panel::layout(const Shared& shared, const PanelState& state) {
       break;
     }
     case kN2254: {
-      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScaleThreshold));
+      knob(P_THRESHOLD, 240, 424, 34, "THRESHOLD", sc(kScale2254Thresh));
       knob(P_RATIO, 400, 424, 34, "RATIO", sc(kScaleRatioNoAll));
       knob(P_MAKEUP, 560, 424, 34, "MAKE UP", sc(kScaleMakeupVca));
       knob(P_ATTACK, 320, 552, 30, "ATTACK", sc(kScale2254Attack));

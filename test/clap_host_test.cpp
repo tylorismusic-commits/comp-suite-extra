@@ -578,7 +578,7 @@ int main(int argc, char** argv) {
       key(XK_minus);
       key(XK_6);
       key(XK_Return);
-      check(std::fabs(paramValue(8) - 0.25) < 1e-4,
+      check(std::fabs(paramValue(8) - 0.3) < 1e-4,
             "right-click typed value enters -6 dB");
       double outBefore = paramValue(8);
       drag(912, 500, -50);

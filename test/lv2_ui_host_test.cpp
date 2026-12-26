@@ -215,7 +215,7 @@ int main(int argc, char** argv) {
     bool wroteOutput = false;
     for (const Written& e : writes.events) {
       if (e.port == 4 + comp::P_OUTPUT &&
-          std::fabs(e.value - 0.25f) < 1e-4f) {
+          std::fabs(e.value - 0.3f) < 1e-4f) {
         wroteOutput = true;
       }
     }
